@@ -1,0 +1,33 @@
+{
+  "name": "loi-ke-phan-dien",
+  "version": "0.1.0",
+  "private": true,
+  "description": "\"Lời Kẻ Phản Diện\": kể lại truyện cổ tích Việt Nam qua lời kẻ bị gọi là phản diện (Remotion + VieNeu, tranh Đông Hồ)",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "voice": "node tools/voice.mjs",
+    "audition": "node tools/audition.mjs",
+    "still": "remotion still src/index.ts",
+    "render": "node tools/render.mjs",
+    "typecheck": "tsc --noEmit",
+    "master": "node tools/master.mjs",
+    "sound": "${VIENEU_PYTHON:-$HOME/.venvs/vieneu/bin/python} tools/sound.py",
+    "export": "node tools/export.mjs",
+    "pvt": "node tools/pvt.mjs",
+    "clone-voice": "${VIENEU_PYTHON:-$HOME/.venvs/vieneu/bin/python} tools/clone_voice.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.293",
+    "@remotion/google-fonts": "4.0.293",
+    "@remotion/noise": "4.0.293",
+    "gsap": "3.15.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.293"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.2",
+    "typescript": "5.8.3"
+  }
+}

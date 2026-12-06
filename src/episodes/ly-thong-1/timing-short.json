@@ -1,0 +1,1238 @@
+{
+ "title": "Tập 1 – Gốc đa",
+ "cut": "short",
+ "voices": {
+  "kể": "Đức Trí",
+  "mẹ": "Mai Anh"
+ },
+ "duration": 66.871,
+ "hook": "Tôi là Lý Thông. Chưa ông Bụt nào hiện lên với tôi.",
+ "hookEnd": 3,
+ "next": "Tập 2: Miếu chằn tinh",
+ "scenes": [
+  {
+   "index": 0,
+   "id": "mo-dau",
+   "star": true,
+   "start": 3,
+   "end": 10.59,
+   "sound": "Đàn bầu ngân dài, tiêu đề series hiện lên",
+   "visual": "Màn đen. Đèn dầu bật sáng: Lý Thông già, tóc bạc, áo vải cũ, ngồi một mình trong căn nhà tranh.",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Tôi là Lý Thông.",
+     "start": 4.5,
+     "end": 5.492,
+     "words": [
+      {
+       "w": "Tôi",
+       "start": 4.5,
+       "end": 4.748
+      },
+      {
+       "w": "là",
+       "start": 4.748,
+       "end": 4.996
+      },
+      {
+       "w": "Lý",
+       "start": 4.996,
+       "end": 5.244
+      },
+      {
+       "w": "Thông.",
+       "start": 5.244,
+       "end": 5.492
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Người ta kể chuyện Thạch Sanh đã mấy trăm năm.",
+     "start": 5.792,
+     "end": 8.423,
+     "words": [
+      {
+       "w": "Người",
+       "start": 5.792,
+       "end": 6.055
+      },
+      {
+       "w": "ta",
+       "start": 6.055,
+       "end": 6.318
+      },
+      {
+       "w": "kể",
+       "start": 6.318,
+       "end": 6.581
+      },
+      {
+       "w": "chuyện",
+       "start": 6.581,
+       "end": 6.844
+      },
+      {
+       "w": "Thạch",
+       "start": 6.844,
+       "end": 7.107
+      },
+      {
+       "w": "Sanh",
+       "start": 7.107,
+       "end": 7.37
+      },
+      {
+       "w": "đã",
+       "start": 7.37,
+       "end": 7.633
+      },
+      {
+       "w": "mấy",
+       "start": 7.633,
+       "end": 7.897
+      },
+      {
+       "w": "trăm",
+       "start": 7.897,
+       "end": 8.16
+      },
+      {
+       "w": "năm.",
+       "start": 8.16,
+       "end": 8.423
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Hôm nay, đến lượt tôi.",
+     "start": 8.723,
+     "end": 10.19,
+     "words": [
+      {
+       "w": "Hôm",
+       "start": 8.723,
+       "end": 8.98
+      },
+      {
+       "w": "nay,",
+       "start": 8.98,
+       "end": 9.237
+      },
+      {
+       "w": "đến",
+       "start": 9.418,
+       "end": 9.675
+      },
+      {
+       "w": "lượt",
+       "start": 9.675,
+       "end": 9.932
+      },
+      {
+       "w": "tôi.",
+       "start": 9.932,
+       "end": 10.19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "trang-sach",
+   "star": true,
+   "start": 10.59,
+   "end": 16.838,
+   "sound": "Tiếng giấy lật",
+   "visual": "Trang sách cổ tích: Lý Thông bị vẽ mặt gian, mắt xếch, tay ôm túi vàng. Gió lật từng trang, trang nào cũng có hình ấy.",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Kẻ phản bội, kẻ cướp công, kẻ lấp hang.",
+     "start": 10.79,
+     "end": 13.374,
+     "words": [
+      {
+       "w": "Kẻ",
+       "start": 10.79,
+       "end": 11.038
+      },
+      {
+       "w": "phản",
+       "start": 11.038,
+       "end": 11.287
+      },
+      {
+       "w": "bội,",
+       "start": 11.287,
+       "end": 11.535
+      },
+      {
+       "w": "kẻ",
+       "start": 11.709,
+       "end": 11.958
+      },
+      {
+       "w": "cướp",
+       "start": 11.958,
+       "end": 12.206
+      },
+      {
+       "w": "công,",
+       "start": 12.206,
+       "end": 12.455
+      },
+      {
+       "w": "kẻ",
+       "start": 12.629,
+       "end": 12.877
+      },
+      {
+       "w": "lấp",
+       "start": 12.877,
+       "end": 13.126
+      },
+      {
+       "w": "hang.",
+       "start": 13.126,
+       "end": 13.374
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Nhưng chưa sách nào kể tôi đã sống thế nào.",
+     "start": 13.674,
+     "end": 16.438,
+     "words": [
+      {
+       "w": "Nhưng",
+       "start": 13.674,
+       "end": 13.95
+      },
+      {
+       "w": "chưa",
+       "start": 13.95,
+       "end": 14.227
+      },
+      {
+       "w": "sách",
+       "start": 14.227,
+       "end": 14.503
+      },
+      {
+       "w": "nào",
+       "start": 14.503,
+       "end": 14.78
+      },
+      {
+       "w": "kể",
+       "start": 14.78,
+       "end": 15.056
+      },
+      {
+       "w": "tôi",
+       "start": 15.056,
+       "end": 15.332
+      },
+      {
+       "w": "đã",
+       "start": 15.332,
+       "end": 15.609
+      },
+      {
+       "w": "sống",
+       "start": 15.609,
+       "end": 15.885
+      },
+      {
+       "w": "thế",
+       "start": 15.885,
+       "end": 16.162
+      },
+      {
+       "w": "nào.",
+       "start": 16.162,
+       "end": 16.438
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "thap-huong",
+   "star": true,
+   "start": 16.838,
+   "end": 23.918,
+   "sound": "Im lặng, không có tiếng chuông",
+   "visual": "Lý Thông quỳ khấn trước bàn thờ nhỏ, khói hương bay lên. Không có gì xảy ra. Camera chờ, vẫn không có gì.",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Tôi cũng từng thắp hương xin trời.",
+     "start": 17.038,
+     "end": 18.887,
+     "words": [
+      {
+       "w": "Tôi",
+       "start": 17.038,
+       "end": 17.302
+      },
+      {
+       "w": "cũng",
+       "start": 17.302,
+       "end": 17.566
+      },
+      {
+       "w": "từng",
+       "start": 17.566,
+       "end": 17.831
+      },
+      {
+       "w": "thắp",
+       "start": 17.831,
+       "end": 18.095
+      },
+      {
+       "w": "hương",
+       "start": 18.095,
+       "end": 18.359
+      },
+      {
+       "w": "xin",
+       "start": 18.359,
+       "end": 18.623
+      },
+      {
+       "w": "trời.",
+       "start": 18.623,
+       "end": 18.887
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Tôi khóc bao nhiêu năm, chưa ông Bụt nào hỏi tôi: 'Làm sao con khóc?'",
+     "start": 19.187,
+     "end": 23.518,
+     "words": [
+      {
+       "w": "Tôi",
+       "start": 19.187,
+       "end": 19.451
+      },
+      {
+       "w": "khóc",
+       "start": 19.451,
+       "end": 19.715
+      },
+      {
+       "w": "bao",
+       "start": 19.715,
+       "end": 19.979
+      },
+      {
+       "w": "nhiêu",
+       "start": 19.979,
+       "end": 20.243
+      },
+      {
+       "w": "năm,",
+       "start": 20.243,
+       "end": 20.507
+      },
+      {
+       "w": "chưa",
+       "start": 20.692,
+       "end": 20.956
+      },
+      {
+       "w": "ông",
+       "start": 20.956,
+       "end": 21.22
+      },
+      {
+       "w": "Bụt",
+       "start": 21.22,
+       "end": 21.484
+      },
+      {
+       "w": "nào",
+       "start": 21.484,
+       "end": 21.748
+      },
+      {
+       "w": "hỏi",
+       "start": 21.748,
+       "end": 22.013
+      },
+      {
+       "w": "tôi:",
+       "start": 22.013,
+       "end": 22.277
+      },
+      {
+       "w": "'Làm",
+       "start": 22.461,
+       "end": 22.725
+      },
+      {
+       "w": "sao",
+       "start": 22.725,
+       "end": 22.989
+      },
+      {
+       "w": "con",
+       "start": 22.989,
+       "end": 23.254
+      },
+      {
+       "w": "khóc?'",
+       "start": 23.254,
+       "end": 23.518
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "goc-da",
+   "star": true,
+   "start": 23.918,
+   "end": 31.375,
+   "sound": "Tiếng chuông chùa ngân xa",
+   "visual": "Gốc đa cổ thụ đầu làng. Chàng trai vác bó củi to gấp ba người thường, quanh người có quầng sáng vàng mờ.",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Rồi một chiều, tôi gặp nó dưới gốc đa.",
+     "start": 24.118,
+     "end": 26.762,
+     "words": [
+      {
+       "w": "Rồi",
+       "start": 24.118,
+       "end": 24.39
+      },
+      {
+       "w": "một",
+       "start": 24.39,
+       "end": 24.663
+      },
+      {
+       "w": "chiều,",
+       "start": 24.663,
+       "end": 24.935
+      },
+      {
+       "w": "tôi",
+       "start": 25.126,
+       "end": 25.399
+      },
+      {
+       "w": "gặp",
+       "start": 25.399,
+       "end": 25.672
+      },
+      {
+       "w": "nó",
+       "start": 25.672,
+       "end": 25.944
+      },
+      {
+       "w": "dưới",
+       "start": 25.944,
+       "end": 26.217
+      },
+      {
+       "w": "gốc",
+       "start": 26.217,
+       "end": 26.489
+      },
+      {
+       "w": "đa.",
+       "start": 26.489,
+       "end": 26.762
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Một thằng bé mồ côi, chỉ có cái búa.",
+     "start": 27.062,
+     "end": 29.433,
+     "words": [
+      {
+       "w": "Một",
+       "start": 27.062,
+       "end": 27.307
+      },
+      {
+       "w": "thằng",
+       "start": 27.307,
+       "end": 27.551
+      },
+      {
+       "w": "bé",
+       "start": 27.551,
+       "end": 27.795
+      },
+      {
+       "w": "mồ",
+       "start": 27.795,
+       "end": 28.04
+      },
+      {
+       "w": "côi,",
+       "start": 28.04,
+       "end": 28.284
+      },
+      {
+       "w": "chỉ",
+       "start": 28.455,
+       "end": 28.7
+      },
+      {
+       "w": "có",
+       "start": 28.7,
+       "end": 28.944
+      },
+      {
+       "w": "cái",
+       "start": 28.944,
+       "end": 29.188
+      },
+      {
+       "w": "búa.",
+       "start": 29.188,
+       "end": 29.433
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Tôi thấy mình trong nó.",
+     "start": 29.733,
+     "end": 30.975,
+     "words": [
+      {
+       "w": "Tôi",
+       "start": 29.733,
+       "end": 29.981
+      },
+      {
+       "w": "thấy",
+       "start": 29.981,
+       "end": 30.23
+      },
+      {
+       "w": "mình",
+       "start": 30.23,
+       "end": 30.478
+      },
+      {
+       "w": "trong",
+       "start": 30.478,
+       "end": 30.727
+      },
+      {
+       "w": "nó.",
+       "start": 30.727,
+       "end": 30.975
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "nguoi-ao-trang",
+   "star": true,
+   "start": 31.375,
+   "end": 36.299,
+   "sound": "Tiếng chuông chùa",
+   "visual": "Đêm. Thạch Sanh ngủ ngoài hiên, trên mái có bóng người áo trắng mờ ảo đứng canh. Lý Thông hé cửa nhìn ra, sững sờ.",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Có đêm, tôi thấy một người áo trắng đứng trên mái nhà, canh nó ngủ.",
+     "start": 31.575,
+     "end": 35.899,
+     "words": [
+      {
+       "w": "Có",
+       "start": 31.575,
+       "end": 31.839
+      },
+      {
+       "w": "đêm,",
+       "start": 31.839,
+       "end": 32.102
+      },
+      {
+       "w": "tôi",
+       "start": 32.287,
+       "end": 32.551
+      },
+      {
+       "w": "thấy",
+       "start": 32.551,
+       "end": 32.814
+      },
+      {
+       "w": "một",
+       "start": 32.814,
+       "end": 33.078
+      },
+      {
+       "w": "người",
+       "start": 33.078,
+       "end": 33.342
+      },
+      {
+       "w": "áo",
+       "start": 33.342,
+       "end": 33.605
+      },
+      {
+       "w": "trắng",
+       "start": 33.605,
+       "end": 33.869
+      },
+      {
+       "w": "đứng",
+       "start": 33.869,
+       "end": 34.133
+      },
+      {
+       "w": "trên",
+       "start": 34.133,
+       "end": 34.396
+      },
+      {
+       "w": "mái",
+       "start": 34.396,
+       "end": 34.66
+      },
+      {
+       "w": "nhà,",
+       "start": 34.66,
+       "end": 34.924
+      },
+      {
+       "w": "canh",
+       "start": 35.108,
+       "end": 35.372
+      },
+      {
+       "w": "nó",
+       "start": 35.372,
+       "end": 35.636
+      },
+      {
+       "w": "ngủ.",
+       "start": 35.636,
+       "end": 35.899
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "thai-tu",
+   "star": true,
+   "start": 36.299,
+   "end": 41.472,
+   "sound": "Đàn bầu trĩu xuống",
+   "visual": "Lý Thông ngồi trong bóng tối, tay nắm chặt.",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Nó là thái tử trên trời đầu thai.",
+     "start": 36.499,
+     "end": 38.447,
+     "words": [
+      {
+       "w": "Nó",
+       "start": 36.499,
+       "end": 36.743
+      },
+      {
+       "w": "là",
+       "start": 36.743,
+       "end": 36.986
+      },
+      {
+       "w": "thái",
+       "start": 36.986,
+       "end": 37.23
+      },
+      {
+       "w": "tử",
+       "start": 37.23,
+       "end": 37.473
+      },
+      {
+       "w": "trên",
+       "start": 37.473,
+       "end": 37.717
+      },
+      {
+       "w": "trời",
+       "start": 37.717,
+       "end": 37.96
+      },
+      {
+       "w": "đầu",
+       "start": 37.96,
+       "end": 38.204
+      },
+      {
+       "w": "thai.",
+       "start": 38.204,
+       "end": 38.447
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Còn tôi, học được gì là học ở chợ.",
+     "start": 38.747,
+     "end": 41.072,
+     "words": [
+      {
+       "w": "Còn",
+       "start": 38.747,
+       "end": 38.987
+      },
+      {
+       "w": "tôi,",
+       "start": 38.987,
+       "end": 39.227
+      },
+      {
+       "w": "học",
+       "start": 39.394,
+       "end": 39.634
+      },
+      {
+       "w": "được",
+       "start": 39.634,
+       "end": 39.874
+      },
+      {
+       "w": "gì",
+       "start": 39.874,
+       "end": 40.113
+      },
+      {
+       "w": "là",
+       "start": 40.113,
+       "end": 40.353
+      },
+      {
+       "w": "học",
+       "start": 40.353,
+       "end": 40.593
+      },
+      {
+       "w": "ở",
+       "start": 40.593,
+       "end": 40.833
+      },
+      {
+       "w": "chợ.",
+       "start": 40.833,
+       "end": 41.072
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "cao-thi",
+   "star": true,
+   "start": 41.472,
+   "end": 48.086,
+   "sound": "Trống dồn, tắt đột ngột",
+   "visual": "Trống làng dồn dập. Cáo thị dán ở đình, tên nhà Lý Thông bị khoanh đỏ. Dân làng tránh mặt.",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Mỗi năm phải nộp một người cho chằn tinh.",
+     "start": 41.672,
+     "end": 44.335,
+     "words": [
+      {
+       "w": "Mỗi",
+       "start": 41.672,
+       "end": 41.968
+      },
+      {
+       "w": "năm",
+       "start": 41.968,
+       "end": 42.264
+      },
+      {
+       "w": "phải",
+       "start": 42.264,
+       "end": 42.56
+      },
+      {
+       "w": "nộp",
+       "start": 42.56,
+       "end": 42.856
+      },
+      {
+       "w": "một",
+       "start": 42.856,
+       "end": 43.152
+      },
+      {
+       "w": "người",
+       "start": 43.152,
+       "end": 43.447
+      },
+      {
+       "w": "cho",
+       "start": 43.447,
+       "end": 43.743
+      },
+      {
+       "w": "chằn",
+       "start": 43.743,
+       "end": 44.039
+      },
+      {
+       "w": "tinh.",
+       "start": 44.039,
+       "end": 44.335
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Triều đình để yên.",
+     "start": 44.635,
+     "end": 45.745,
+     "words": [
+      {
+       "w": "Triều",
+       "start": 44.635,
+       "end": 44.913
+      },
+      {
+       "w": "đình",
+       "start": 44.913,
+       "end": 45.19
+      },
+      {
+       "w": "để",
+       "start": 45.19,
+       "end": 45.468
+      },
+      {
+       "w": "yên.",
+       "start": 45.468,
+       "end": 45.745
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Năm ấy đến lượt nhà tôi.",
+     "start": 46.045,
+     "end": 47.686,
+     "words": [
+      {
+       "w": "Năm",
+       "start": 46.045,
+       "end": 46.319
+      },
+      {
+       "w": "ấy",
+       "start": 46.319,
+       "end": 46.592
+      },
+      {
+       "w": "đến",
+       "start": 46.592,
+       "end": 46.866
+      },
+      {
+       "w": "lượt",
+       "start": 46.866,
+       "end": 47.139
+      },
+      {
+       "w": "nhà",
+       "start": 47.139,
+       "end": 47.413
+      },
+      {
+       "w": "tôi.",
+       "start": 47.413,
+       "end": 47.686
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "id": "me-khoc",
+   "star": true,
+   "start": 48.086,
+   "end": 56.037,
+   "sound": "Tiếng khóc nghẹn",
+   "visual": "Mẹ già ôm Lý Thông khóc nấc: \"Con chết thì mẹ sống với ai?\"",
+   "beats": [
+    {
+     "speaker": "mẹ",
+     "text": "Con chết thì mẹ sống với ai?",
+     "start": 48.286,
+     "end": 49.924,
+     "words": [
+      {
+       "w": "Con",
+       "start": 48.286,
+       "end": 48.52
+      },
+      {
+       "w": "chết",
+       "start": 48.52,
+       "end": 48.754
+      },
+      {
+       "w": "thì",
+       "start": 48.754,
+       "end": 48.988
+      },
+      {
+       "w": "mẹ",
+       "start": 48.988,
+       "end": 49.222
+      },
+      {
+       "w": "sống",
+       "start": 49.222,
+       "end": 49.456
+      },
+      {
+       "w": "với",
+       "start": 49.456,
+       "end": 49.69
+      },
+      {
+       "w": "ai?",
+       "start": 49.69,
+       "end": 49.924
+      }
+     ],
+     "mood": "nghẹn"
+    },
+    {
+     "speaker": "kể",
+     "text": "Tôi là con một.",
+     "start": 50.324,
+     "end": 51.355,
+     "words": [
+      {
+       "w": "Tôi",
+       "start": 50.324,
+       "end": 50.582
+      },
+      {
+       "w": "là",
+       "start": 50.582,
+       "end": 50.839
+      },
+      {
+       "w": "con",
+       "start": 50.839,
+       "end": 51.097
+      },
+      {
+       "w": "một.",
+       "start": 51.097,
+       "end": 51.355
+      }
+     ]
+    },
+    {
+     "speaker": "kể",
+     "text": "Tôi chết thì mẹ tôi cũng chết theo, chỉ là chậm hơn.",
+     "start": 51.655,
+     "end": 55.637,
+     "words": [
+      {
+       "w": "Tôi",
+       "start": 51.655,
+       "end": 51.968
+      },
+      {
+       "w": "chết",
+       "start": 51.968,
+       "end": 52.282
+      },
+      {
+       "w": "thì",
+       "start": 52.282,
+       "end": 52.595
+      },
+      {
+       "w": "mẹ",
+       "start": 52.595,
+       "end": 52.909
+      },
+      {
+       "w": "tôi",
+       "start": 52.909,
+       "end": 53.223
+      },
+      {
+       "w": "cũng",
+       "start": 53.223,
+       "end": 53.536
+      },
+      {
+       "w": "chết",
+       "start": 53.536,
+       "end": 53.85
+      },
+      {
+       "w": "theo,",
+       "start": 53.85,
+       "end": 54.163
+      },
+      {
+       "w": "chỉ",
+       "start": 54.383,
+       "end": 54.696
+      },
+      {
+       "w": "là",
+       "start": 54.696,
+       "end": 55.01
+      },
+      {
+       "w": "chậm",
+       "start": 55.01,
+       "end": 55.324
+      },
+      {
+       "w": "hơn.",
+       "start": 55.324,
+       "end": 55.637
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "id": "hai-lua-chon",
+   "star": true,
+   "start": 56.037,
+   "end": 63.198,
+   "sound": "Tiếng chuông chùa ngân",
+   "visual": "Lý Thông nhìn ra sân, nơi Thạch Sanh đang bổ củi trong quầng sáng vàng.",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Tôi có hai lựa chọn: vào miếu và chắc chắn chết, hoặc nhờ người duy nhất có thể sống sót trở về.",
+     "start": 56.237,
+     "end": 62.798,
+     "words": [
+      {
+       "w": "Tôi",
+       "start": 56.237,
+       "end": 56.518
+      },
+      {
+       "w": "có",
+       "start": 56.518,
+       "end": 56.798
+      },
+      {
+       "w": "hai",
+       "start": 56.798,
+       "end": 57.078
+      },
+      {
+       "w": "lựa",
+       "start": 57.078,
+       "end": 57.359
+      },
+      {
+       "w": "chọn:",
+       "start": 57.359,
+       "end": 57.639
+      },
+      {
+       "w": "vào",
+       "start": 57.835,
+       "end": 58.116
+      },
+      {
+       "w": "miếu",
+       "start": 58.116,
+       "end": 58.396
+      },
+      {
+       "w": "và",
+       "start": 58.396,
+       "end": 58.677
+      },
+      {
+       "w": "chắc",
+       "start": 58.677,
+       "end": 58.957
+      },
+      {
+       "w": "chắn",
+       "start": 58.957,
+       "end": 59.237
+      },
+      {
+       "w": "chết,",
+       "start": 59.237,
+       "end": 59.518
+      },
+      {
+       "w": "hoặc",
+       "start": 59.714,
+       "end": 59.994
+      },
+      {
+       "w": "nhờ",
+       "start": 59.994,
+       "end": 60.275
+      },
+      {
+       "w": "người",
+       "start": 60.275,
+       "end": 60.555
+      },
+      {
+       "w": "duy",
+       "start": 60.555,
+       "end": 60.835
+      },
+      {
+       "w": "nhất",
+       "start": 60.835,
+       "end": 61.116
+      },
+      {
+       "w": "có",
+       "start": 61.116,
+       "end": 61.396
+      },
+      {
+       "w": "thể",
+       "start": 61.396,
+       "end": 61.677
+      },
+      {
+       "w": "sống",
+       "start": 61.677,
+       "end": 61.957
+      },
+      {
+       "w": "sót",
+       "start": 61.957,
+       "end": 62.237
+      },
+      {
+       "w": "trở",
+       "start": 62.237,
+       "end": 62.518
+      },
+      {
+       "w": "về.",
+       "start": 62.518,
+       "end": 62.798
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "id": "ket",
+   "star": true,
+   "start": 63.198,
+   "end": 66.871,
+   "sound": "Nhạc chủ đề",
+   "visual": "Màn đen, chữ hiện: \"Tập 2: Miếu chằn tinh\".",
+   "beats": [
+    {
+     "speaker": "kể",
+     "text": "Còn bạn, nếu không có Bụt, bạn sẽ làm gì?",
+     "start": 63.398,
+     "end": 66.471,
+     "words": [
+      {
+       "w": "Còn",
+       "start": 63.398,
+       "end": 63.668
+      },
+      {
+       "w": "bạn,",
+       "start": 63.668,
+       "end": 63.937
+      },
+      {
+       "w": "nếu",
+       "start": 64.126,
+       "end": 64.395
+      },
+      {
+       "w": "không",
+       "start": 64.395,
+       "end": 64.665
+      },
+      {
+       "w": "có",
+       "start": 64.665,
+       "end": 64.934
+      },
+      {
+       "w": "Bụt,",
+       "start": 64.934,
+       "end": 65.204
+      },
+      {
+       "w": "bạn",
+       "start": 65.393,
+       "end": 65.662
+      },
+      {
+       "w": "sẽ",
+       "start": 65.662,
+       "end": 65.932
+      },
+      {
+       "w": "làm",
+       "start": 65.932,
+       "end": 66.201
+      },
+      {
+       "w": "gì?",
+       "start": 66.201,
+       "end": 66.471
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

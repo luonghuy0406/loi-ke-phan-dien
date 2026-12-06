@@ -1,0 +1,128 @@
+{
+  "bell": {
+    "file": "File:25822 heigh-hoo peace-bell-hiroshima.wav",
+    "page": "https://commons.wikimedia.org/wiki/File:25822_heigh-hoo_peace-bell-hiroshima.wav",
+    "license": "CC0",
+    "artist": "Heigh-hoo",
+    "seconds": 6.96
+  },
+  "page": {
+    "file": "File:Turning a page.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg",
+    "license": "Public domain",
+    "artist": "planish",
+    "seconds": 1.5
+  },
+  "cough": {
+    "file": "File:Man coughing.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Man_coughing.ogg",
+    "license": "Public domain",
+    "artist": "stilgar",
+    "seconds": 2.5
+  },
+  "coins": {
+    "file": "File:Bag of coins.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bag_of_coins.ogg",
+    "license": "Public domain",
+    "artist": "cori",
+    "seconds": 2.5
+  },
+  "coin-drop": {
+    "file": "File:Coin dropped on wooden floor.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coin_dropped_on_wooden_floor.ogg",
+    "license": "Public domain",
+    "artist": "ezwa",
+    "seconds": 1.5
+  },
+  "wind": {
+    "file": "File:Howling wind.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+    "license": "CC0",
+    "artist": "Tvabutzku1234",
+    "seconds": 20
+  },
+  "rooster": {
+    "file": "File:Medium rooster crowing.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg",
+    "license": "Public domain",
+    "artist": "alys",
+    "seconds": 4
+  },
+  "knock": {
+    "file": "File:Knocking on wood or door.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg",
+    "license": "Public domain",
+    "artist": "stephan",
+    "seconds": 2
+  },
+  "drum-roll": {
+    "file": "File:Drum Roll Intro.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Drum_Roll_Intro.ogg",
+    "license": "CC0",
+    "artist": "Iwan Sounds and DIY",
+    "seconds": 3.98
+  },
+  "heartbeat": {
+    "file": "File:Human heart rate.flac",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_heart_rate.flac",
+    "license": "CC0",
+    "artist": "Wilfredo Rodríguez (Wilfredor)",
+    "seconds": 8
+  },
+  "roar": {
+    "file": "File:Yellowstone sound library - Grizzly Bears Roar - 001.mp3",
+    "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bears_Roar_-_001.mp3",
+    "license": "Public domain",
+    "artist": "NPS &amp; MSU Acoustic Atlas / Jennifer Jerrett",
+    "seconds": 3.5
+  },
+  "creak": {
+    "file": "File:Door handle creaking.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg",
+    "license": "Public domain",
+    "artist": "stephan",
+    "seconds": 2.5
+  },
+  "thud": {
+    "file": "File:Dull thud.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dull_thud.ogg",
+    "license": "Public domain",
+    "artist": "gregoryweir",
+    "seconds": 0.39
+  },
+  "cry": {
+    "file": "File:Cry of woman.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cry_of_woman.ogg",
+    "license": "CC0",
+    "artist": "AlucardsBride",
+    "seconds": 5
+  },
+  "fanfare": {
+    "file": "File:Gong55.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gong55.ogg",
+    "license": "CC0",
+    "artist": "stephan",
+    "seconds": 4
+  },
+  "drum": {
+    "file": "File:02 Taiko2 (short).oga",
+    "page": "https://commons.wikimedia.org/wiki/File:02_Taiko2_(short).oga",
+    "license": "CC0",
+    "artist": "English: Scott Harding's Taiko performed live by the Singapore Wind Symphony's Percussion Ensemble. Original uploader was Teohui at en.wikipedia.",
+    "seconds": 3
+  },
+  "thunder": {
+    "file": "File:Thunder and rain on a v.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Thunder_and_rain_on_a_v.ogg",
+    "license": "Public domain",
+    "artist": "ezwa",
+    "seconds": 7
+  },
+  "water": {
+    "file": "File:Water flowing pouring trickling.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg",
+    "license": "Public domain",
+    "artist": "stephan",
+    "seconds": 20
+  }
+}

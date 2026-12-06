@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+renders/
+exports/
+.DS_Store
+sfx-src/
+pvt/
+_archive/
