@@ -1,7 +1,7 @@
 # Tập 4 – Tiếng đàn
 <!-- Thạch Sanh sống sót, bị vu oan vào ngục, rồi được tiếng đàn thần đưa trở lại. Trong phiên xử, chỉ một phía được lên tiếng. Thạch Sanh tha cho Lý Thông, nhưng trời thì không. Bản dài khoảng 6 phút. -->
-@kể = Đức Trí, tốc độ 0.95
-@mẹ = Mai Anh, tốc độ 0.95
+@kể = Đức Trí, tốc độ 1.0
+@mẹ = Mai Anh, tốc độ 1.0
 @mở = Người thắng được viết thành cổ tích. Người thua thì thành con bọ hung.
 @tiếp = Mùa 2: Thủy Tinh – Mỗi năm một lần
 

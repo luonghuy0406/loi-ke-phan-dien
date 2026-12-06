@@ -97,7 +97,6 @@ const MoDauBase: React.FC<SceneProps & { episode: string }> = ({ sc, q, episode 
             <Motes box={[V ? 300 : 700, V ? 600 : 160, V ? 1000 : 1500, V ? 1200 : 700]} n={22} k={0.5 * lit} />
           </DepthCam>
         </Stage>
-        <CinemaSeriesTitle at={q.start + 34} out={s1 - 22} y={V ? 300 : 150} episode={episode} />
       </Shot>
       {/* 2. toàn cảnh: căn nhà tranh phối cảnh góc, Lý Thông già ngồi chiếu, bóng hắt lên vách */}
       <Shot from={s1} to={s2}>
@@ -137,6 +136,8 @@ const MoDauBase: React.FC<SceneProps & { episode: string }> = ({ sc, q, episode 
           </SceneLight>
         </Stage>
       </Shot>
+      {/* tiêu đề series + tên tập: hiện ngay từ đầu, giữ qua câu đọc đầu tiên */}
+      <CinemaSeriesTitle at={6} out={Math.min(s2 - 24, Math.max(150, q.vo + 75, q.beat(1) - 18))} y={V ? 300 : 36} episode={episode} />
     </AbsoluteFill>
   );
 };

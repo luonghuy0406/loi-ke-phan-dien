@@ -1,7 +1,7 @@
 # Tập 3 – Cửa hang
 <!-- Đây là đỉnh điểm của mùa. Lý Thông lấp cửa hang trong cơn hoảng loạn, khi tin rằng con đại bàng sắp thoát lên, và từ đó phải sống cùng tội lỗi ấy. Tập kết thúc khi công chúa câm lặng bên người chồng mà nàng không chọn. Bản dài khoảng 6 phút. -->
-@kể = Đức Trí, tốc độ 0.95
-@mẹ = Mai Anh, tốc độ 0.95
+@kể = Đức Trí, tốc độ 1.0
+@mẹ = Mai Anh, tốc độ 1.0
 @mở = Tôi không lấp hang để cướp công. Tôi đã nghe thấy thứ gì đó dưới đó.
 @tiếp = Tập 4: Tiếng đàn
 

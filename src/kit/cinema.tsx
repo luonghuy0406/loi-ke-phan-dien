@@ -638,7 +638,7 @@ export const CinemaSeriesTitle: React.FC<{
         style={{
           fontFamily: FONT.title,
           fontWeight: 700,
-          fontSize: vertical ? 96 : 112,
+          fontSize: vertical ? 96 : 92,
           color: '#F5E7C6',
           textShadow: '0 6px 28px rgba(0,0,0,0.85), 0 3px 0 #1A130E',
           letterSpacing: 3,
@@ -650,7 +650,7 @@ export const CinemaSeriesTitle: React.FC<{
         style={{
           width: vertical ? 440 : 620,
           height: 2,
-          margin: '16px auto',
+          margin: vertical ? '16px auto' : '10px auto',
           background: `linear-gradient(90deg, transparent, ${C.hoe}, transparent)`,
           opacity: 0.85,
         }}
@@ -659,14 +659,25 @@ export const CinemaSeriesTitle: React.FC<{
         style={{
           fontFamily: FONT.body,
           fontWeight: 700,
-          fontSize: vertical ? 36 : 42,
+          fontSize: vertical ? 36 : 36,
           color: '#F2CF78',
           textShadow: '0 3px 16px rgba(0,0,0,0.9)',
           letterSpacing: 2,
         }}
       >
-        Mùa 1: Lý Thông{episode ? ` · ${episode}` : ''}
+        Mùa 1: Lý Thông
       </div>
+      {/* tên tập: số tập nhỏ phía trên, tên tập lớn — đọc được ngay trong 2 giây đầu */}
+      {episode && (() => {
+        const [num, name] = episode.split(/\s+[–-]\s+/);
+        const q = progress(frame, at + 14, 26, 'power2.out');
+        return (
+          <div style={{ marginTop: vertical ? 34 : 14, opacity: q, transform: `translateY(${(1 - q) * 10}px)` }}>
+            <div style={{ fontFamily: FONT.body, fontWeight: 700, fontSize: vertical ? 34 : 28, letterSpacing: 8, color: '#E9D9B4', textTransform: 'uppercase', textShadow: '0 3px 16px rgba(0,0,0,0.9)' }}>{num}</div>
+            {name && <div style={{ fontFamily: FONT.title, fontWeight: 700, fontSize: vertical ? 92 : 80, color: '#F2CF78', marginTop: vertical ? 4 : 0, lineHeight: 1.1, textShadow: '0 6px 26px rgba(0,0,0,0.9), 0 3px 0 #1A130E' }}>{name}</div>}
+          </div>
+        );
+      })()}
       {/* Accent mark */}
       <div style={{ width: W * 0, height: 0 }} />
     </div>

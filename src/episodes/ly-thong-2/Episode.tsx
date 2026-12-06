@@ -27,6 +27,6 @@ export const SCENES: SceneDef[] = [
   { id: 'cung-dien-ly', C: CungDienLyC, enter: 'black', focus: 960, sfx: (q) => [[0, 'drum', 0.7], [(q.has('Nếu') ? q.cue('Nếu') : q.beat(1)), 'clash', 0.5]] },
   { id: 'vua-bat-cuoi', C: VuaBatCuoiC, focus: 960, sfx: (q) => [[q.beat(2), 'fanfare', 0.6]] },
   { id: 'ly-thong-ao', C: LyThongAoC, enter: 'black', focus: 960, dark: true },
-  { id: 'troi-toi-sam', C: TroiToiSamC, focus: 960, dark: true, sfx: () => [[22, 'thunder'], [30, 'wings', 0.8]] },
+  { id: 'troi-toi-sam', C: TroiToiSamC, focus: 960, dark: true, sfx: () => [[22, 'thunder', 0.25], [30, 'wings', 0.3]] },
   { id: 'ket', C: makeKet((timingLong as Timing).next), enter: 'black', native: true, dark: true },
 ];

@@ -26,11 +26,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PY = process.env.VIENEU_PYTHON || join(homedir(), '.venvs/vieneu/bin/python');
 // người kể (Lý Thông): Đức Trí, giọng nam Nam bộ đọc truyện, chậm và trầm. Hỏi người dùng chọn giọng trước khi chạy (đổi bằng "@kể = …, tốc độ …" trong script.md)
 const CAST = { 'kể': process.env.LKPD_VOICE || 'Đức Trí' };
-const SPEED = { 'kể': 1.1 };
+const SPEED = { 'kể': 1.0 };
 const TEMP = 0.7;
 const BEAT_LUFS = -20;
 // lead = lặng đầu cảnh; hold = giữ hình sau lời: ít nhất holdMin, nhiều nhất holdMax (trong ô thời gian của kịch bản)
-const LONG = { lead: 0.25, holdMin: 0.4, holdMax: 1.0, pause: 0.25 }; // nhịp nhanh (người dùng 2026-12-06: bản cũ chậm, nhàm)
+const LONG = { lead: 0.45, holdMin: 0.8, holdMax: 2.0, pause: 0.45 }; // nhịp vừa: nhanh hơn bản đầu (0.7/1.0/3.0/0.55, tempo 0.95) một chút, chừa thời gian cho chuyển cảnh (người dùng 2026-12-06)
 let FULL_SLOT = false; // @nhịp = ô → mọi cảnh dài đúng ô thời gian của kịch bản
 const SHORT = { hook: 3.0, lead: 0.2, tail: 0.4, pause: 0.3, silentMax: 2.0 };
 

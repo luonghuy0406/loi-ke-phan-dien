@@ -1,8 +1,8 @@
 # Tập 1 – Gốc đa
 <!-- Mùa 1: Lý Thông. Lý Thông là người nghèo nuôi mẹ ốm, cưu mang một đứa trẻ mồ côi rồi nhận ra đứa em kết nghĩa là người được trời chọn.
      Tập kết thúc khi đến lượt nhà Lý Thông nộp mạng cho chằn tinh. Bản dài ~5:40. -->
-@kể = Đức Trí, tốc độ 1.1
-@mẹ = Mai Anh, tốc độ 1.1
+@kể = Đức Trí, tốc độ 1.0
+@mẹ = Mai Anh, tốc độ 1.0
 @mở = Tôi là Lý Thông. Chưa ông Bụt nào hiện lên với tôi.
 @tiếp = Tập 2: Miếu chằn tinh
 
@@ -10,7 +10,7 @@
 hình: Màn đen. Đèn dầu bật sáng: Lý Thông già, tóc bạc, áo vải cũ, ngồi một mình trong căn nhà tranh.
 lời: Tôi là Lý Thông. Người ta kể chuyện Thạch Sanh đã mấy trăm năm. Hôm nay, đến lượt tôi.
 âm: Đàn bầu ngân dài, tiêu đề series hiện lên
-chờ: 1.5
+chờ: 3.5
 giữ: 1.2
 
 ## 0:20–0:45 ★ trang-sach
