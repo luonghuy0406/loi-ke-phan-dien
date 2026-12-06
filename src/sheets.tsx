@@ -2,6 +2,7 @@
 //   node tools/sheets.mjs   → renders/kit/*.png
 import React from 'react';
 import { Mieu, ChanTinh, GoldBow, HeadTray, Eagle, PalaceHall } from './kit/legend';
+import { Boulder, Pebble, Crags, CaveMouth, Horse, LanternString, FestivalFlag, Pavilion, WeddingDrape } from './kit/cave';
 import { AbsoluteFill } from 'remotion';
 import { C, FONT, W, H } from './kit/theme';
 import { Stage, Paper, Night, Camera } from './kit/paper';
@@ -342,7 +343,30 @@ export const SheetHall: React.FC = () => (
   <Stage><SceneLight side={1} kind="lamp" k={0.8}><PalaceHall /></SceneLight></Stage>
 );
 
+export const SheetCave: React.FC = () => (
+  <Stage>
+    <Paper tone="#2E2B2A" />
+    <SceneLight side={1} kind="lamp" k={0.9}>
+      <Crags y={420} h={300} dusk />
+      <CaveMouth x={380} y={330} s={0.55} rope={1} glow={0.6} />
+      <CaveMouth x={960} y={330} s={0.55} cover={0.6} dust={0.8} />
+      <Boulder x={1460} y={400} s={0.6} seed={2} /><Boulder x={1660} y={410} s={0.45} seed={5} />
+      <Pebble x={1800} y={300} s={0.8} />
+      <Horse x={360} y={1020} s={1.0} rider="lyThongQuan" riderFace="tired" pants="#4A3426" /><Person x={620} y={1020} size={0.8} role="linh" holding="spear" view="profile" facing="left" />
+      <Horse x={960} y={1020} s={0.9} flip tired color="#8A7A6A" walk={0.3} />
+      <Pavilion x={1350} y={1040} s={0.62}><Person x={0} y={0} size={0.9} role="lyThongQuan" pose="sit" view="front" face="stern" /></Pavilion>
+      <FestivalFlag x={1700} y={1040} s={0.8} />
+      <LanternString x0={1100} x1={1900} y={560} sag={60} n={5} s={0.8} />
+    </SceneLight>
+  </Stage>
+);
+export const SheetWedding: React.FC = () => (
+  <Stage><SceneLight side={1} kind="lamp" k={0.8}><PalaceHall /><WeddingDrape wilt={0.3} /></SceneLight></Stage>
+);
+
 export const SHEETS: [string, React.FC][] = [
+  ['kit-hang', SheetCave],
+  ['kit-cuoi', SheetWedding],
   ['kit-truyen-thuyet', SheetLegend],
   ['kit-dien', SheetHall],
   ['kit-qa2', SheetQA2],

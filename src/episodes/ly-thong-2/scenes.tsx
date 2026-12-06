@@ -21,7 +21,7 @@ import type { SceneProps } from '../../kit/track';
 const roomOf = (size: { W: number; H: number; vertical: boolean }) => makeRoom(size, size.vertical ? { back: [200, 420, 880, 1060] } : { back: [440, 150, 1480, 760] });
 
 /** Cận mặt: hậu cảnh nhoè + đầu cận (PersonHead) + ánh đèn. */
-const CloseUp: React.FC<{ f0: number; f1: number; bg: React.ReactNode; role?: Role; face: Face; look?: [number, number]; facing?: 'left' | 'right'; yaw?: number;
+export const CloseUp: React.FC<{ f0: number; f1: number; bg: React.ReactNode; role?: Role; face: Face; look?: [number, number]; facing?: 'left' | 'right'; yaw?: number;
   tears?: boolean; talk?: number; light?: 'left' | 'right'; kind?: 'lamp' | 'day' | 'dusk' | 'moon' | 'halo'; over?: React.ReactNode; dx?: number; z?: [number, number] }> = ({
   f0, f1, bg, role = 'lyThong', face, look, facing = 'left', yaw = 20, tears, talk, light = 'left', kind = 'lamp', over, dx = 0, z = [1.0, 1.06] }) => {
   const { W, H, vertical: V } = useSize();
@@ -37,7 +37,7 @@ const CloseUp: React.FC<{ f0: number; f1: number; bg: React.ReactNode; role?: Ro
 };
 
 /** Hồi ức mờ như ảnh cũ: vùng elip mềm, ngả nâu sepia. */
-const Memory: React.FC<{ cx: number; cy: number; rx: number; ry: number; k: number; children: React.ReactNode }> = ({ cx, cy, rx, ry, k, children }) => {
+export const Memory: React.FC<{ cx: number; cy: number; rx: number; ry: number; k: number; children: React.ReactNode }> = ({ cx, cy, rx, ry, k, children }) => {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const { W, H } = useSize();
   if (k <= 0) return null;
@@ -57,7 +57,7 @@ const Memory: React.FC<{ cx: number; cy: number; rx: number; ry: number; k: numb
 };
 
 /** Thạch Sanh đeo cung vàng sau lưng (vẽ cung trước người để nằm sau lưng). */
-const TSBow: React.FC<{ x: number; y: number; s: number; facing?: 'left' | 'right' | 'front'; holding?: 'head' | 'axe' | 'none'; pose?: 'stand' | 'walk'; view?: 'front' | 'threeQuarter' | 'profile' | 'back'; halo?: number; face?: Face }> = ({ x, y, s, facing = 'left', holding = 'none', pose = 'stand', view = 'threeQuarter', halo = 0.8, face = 'calm' }) => (
+export const TSBow: React.FC<{ x: number; y: number; s: number; facing?: 'left' | 'right' | 'front'; holding?: 'head' | 'axe' | 'none'; pose?: 'stand' | 'walk'; view?: 'front' | 'threeQuarter' | 'profile' | 'back'; halo?: number; face?: Face }> = ({ x, y, s, facing = 'left', holding = 'none', pose = 'stand', view = 'threeQuarter', halo = 0.8, face = 'calm' }) => (
   <g>
     <GoldBow x={x + (facing === 'left' ? 30 : -30) * s} y={y - 250 * s} s={0.5 * s} rot={facing === 'left' ? 22 : -22} glint={0.8} />
     <Person x={x} y={y} size={s} role="thachSanh" pose={pose} holding={holding} view={view} facing={facing} halo={halo} face={face} />
@@ -65,7 +65,7 @@ const TSBow: React.FC<{ x: number; y: number; s: number; facing?: 'left' | 'righ
 );
 
 /** Phướn vàng triều đình có rồng (cắm trước miếu: con vật "của vua"). */
-const RoyalBanner: React.FC<{ x: number; y: number; s?: number; flip?: boolean }> = ({ x, y, s = 1, flip }) => {
+export const RoyalBanner: React.FC<{ x: number; y: number; s?: number; flip?: boolean }> = ({ x, y, s = 1, flip }) => {
   const f = useCurrentFrame(); const w = Math.sin(f / 12) * 8;
   return (
     <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
@@ -603,7 +603,7 @@ export const ThachSanhLuiC: React.FC<SceneProps> = ({ q }) => {
 // =====================================================================================================
 // 11. Điện vua: Lý Thông quỳ dâng đầu chằn tinh giữa hai hàng giáo → cận lưỡi giáo trên gáy → cận mặt → toàn cảnh cúi gáy
 // =====================================================================================================
-const Court: React.FC<{ lt?: 'kneel' | 'bow'; dark?: number; king?: 'sit' | 'laugh' | 'point'; quan?: boolean }> = ({ lt = 'kneel', dark = 0, king = 'sit', quan = false }) => {
+export const Court: React.FC<{ lt?: 'kneel' | 'bow'; dark?: number; king?: 'sit' | 'laugh' | 'point'; quan?: boolean }> = ({ lt = 'kneel', dark = 0, king = 'sit', quan = false }) => {
   const f = useCurrentFrame();
   const { W, H, vertical: V } = useSize();
   const L = hallLayout(W, H, V);

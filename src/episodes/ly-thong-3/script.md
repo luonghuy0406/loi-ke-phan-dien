@@ -11,8 +11,8 @@ lời: Cái hang. Ai cũng hỏi tôi về cái hang. Mấy trăm năm nay, chư
 <!-- TODO ngắn: chép phần in đậm của kịch bản gốc vào dòng dưới (đang để nguyên lời) -->
 ngắn: Cái hang. Ai cũng hỏi tôi về cái hang. Mấy trăm năm nay, chưa ai hỏi tôi đã nghe thấy gì dưới đó.
 âm: Im lặng, chỉ có tiếng đá cọ trên gỗ
-chờ: 3
-giữ: 2
+chờ: 3.5
+giữ: 1.2
 
 ## 0:20–0:45 ★ ly-thong-quy
 hình: Lý Thông quỳ nhận lệnh vua, quần thần nhìn soi mói.
@@ -120,4 +120,4 @@ lời: Còn bạn, nếu không có Bụt, bạn sẽ làm gì?
 <!-- TODO ngắn: chép phần in đậm của kịch bản gốc vào dòng dưới (đang để nguyên lời) -->
 ngắn: Còn bạn, nếu không có Bụt, bạn sẽ làm gì?
 âm: Nhạc chủ đề
-giữ: 6
+giữ: 3
