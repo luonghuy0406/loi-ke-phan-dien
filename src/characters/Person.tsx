@@ -20,7 +20,7 @@ import { armsOf, dir3, project, smoothPath, polyPath, tube, lerp, clamp, yawOf, 
 export type { Arms, ArmsPose, View } from './rig';
 export { armsAt, blendArms, ARM_POSES } from './rig';
 
-export type Role = 'lyThong' | 'lyThongYoung' | 'lyThongOld' | 'lyThongQuan' | 'thachSanh' | 'me' | 'quan' | 'vua' | 'linh' | 'dan' | 'danNu' | 'danNu2' | 'danGia' | 'treEm' | 'congChua' | 'tien' | 'chuNo';
+export type Role = 'lyThong' | 'lyThongYoung' | 'lyThongOld' | 'lyThongQuan' | 'thachSanh' | 'me' | 'quan' | 'vua' | 'linh' | 'dan' | 'danNu' | 'danNu2' | 'danGia' | 'treEm' | 'congChua' | 'tien' | 'chuNo' | 'thuyTe';
 export type Pose = 'stand' | 'walk' | 'sit' | 'kneel' | 'bow';
 export type Face = 'calm' | 'sad' | 'cry' | 'fear' | 'smile' | 'closed' | 'angry' | 'shout' | 'tired' | 'stern' | 'sly';
 export type Holding = 'none' | 'pole' | 'baskets' | 'firewood' | 'axe' | 'bowl' | 'cup' | 'incense' | 'coins' | 'paper' | 'spear' | 'head' | 'goldbag' | 'cane';
@@ -50,6 +50,7 @@ export const LOOK: Record<Role, Look> = {
   congChua: { robe: C.hong, robe2: C.hoe, pants: C.son, hair: 'princess', long: true, pattern: true, scale: 0.95 },
   tien: { robe: '#EFEBE2', robe2: '#DCD7CB', pants: '#DCD7CB', hair: 'bun', long: true, trim: C.chamLight },
   chuNo: { robe: '#4A4A62', pants: '#2A2622', hair: 'bun', belt: C.son, beard: true, trim: C.hoe },
+  thuyTe: { robe: '#3E8C8A', robe2: '#BFE3DA', pants: '#2C5A5E', hair: 'crown', long: true, pattern: true, belt: C.hoe, trim: '#BFE3DA', scale: 0.9 },
 };
 
 const ink = C.ink;

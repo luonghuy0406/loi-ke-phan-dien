@@ -2,6 +2,7 @@
 //   node tools/sheets.mjs   → renders/kit/*.png
 import React from 'react';
 import { Mieu, ChanTinh, GoldBow, HeadTray, Eagle, PalaceHall } from './kit/legend';
+import { MagicLute, NoteTrails, Cage, CellBars, PrisonCell, StrawBed, LotusPond, Gate, TreasureChest, Chain, DungBeetle, DungBall, Lightning } from './kit/finale';
 import { Boulder, Pebble, Crags, CaveMouth, Horse, LanternString, FestivalFlag, Pavilion, WeddingDrape } from './kit/cave';
 import { AbsoluteFill } from 'remotion';
 import { C, FONT, W, H } from './kit/theme';
@@ -364,7 +365,31 @@ export const SheetWedding: React.FC = () => (
   <Stage><SceneLight side={1} kind="lamp" k={0.8}><PalaceHall /><WeddingDrape wilt={0.3} /></SceneLight></Stage>
 );
 
+export const SheetFinale: React.FC = () => (
+  <Stage>
+    <Paper tone="#2E2B2A" />
+    <SceneLight side={1} kind="lamp" k={0.9}>
+      <MagicLute x={200} y={480} s={0.75} glow={0.8} pluck={1} />
+      <NoteTrails x0={260} y0={300} x1={700} y1={80} k={1} />
+      <Cage x={600} y={520} s={0.7} open={0} /><Cage x={960} y={520} s={0.7} open={0.8} />
+      <Person x={600} y={505} size={0.6} role="thuyTe" view="front" face="sad" />
+      <TreasureChest x={1360} y={520} s={0.8} />
+      <Gate x={1700} y={520} s={0.4} open={0.3} />
+      <LotusPond x={380} y={880} rx={320} ry={80} />
+      <DungBall x={1000} y={1040} r={110} rot={30} /><DungBeetle x={830} y={1040} s={0.9} rot={-10} walk={1} />
+      <Chain x0={1180} y0={760} x1={1500} y1={760} sag={60} />
+      <StrawBed x={1340} y={1040} w={420} />
+      <Person x={1700} y={1040} size={0.8} role="thuyTe" view="threeQuarter" facing="left" face="smile" arms="offer" />
+      <Lightning x={1850} y0={600} y1={1040} seed={3} />
+    </SceneLight>
+  </Stage>
+);
+export const SheetPrison: React.FC = () => (
+  <Stage><SceneLight side={1} kind="moon" k={0.8}><PrisonCell /><StrawBed x={900} y={900} /><Person x={1300} y={900} size={1} role="thachSanh" pose="sit" view="front" face="closed" /><CellBars n={7} /></SceneLight></Stage>
+);
 export const SHEETS: [string, React.FC][] = [
+  ['kit-nguc', SheetPrison],
+  ['kit-dan', SheetFinale],
   ['kit-hang', SheetCave],
   ['kit-cuoi', SheetWedding],
   ['kit-truyen-thuyet', SheetLegend],

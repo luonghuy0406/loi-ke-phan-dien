@@ -11,8 +11,8 @@ lời: Tập cuối. Phần mà người ta kể nhiều nhất, và hiểu ít 
 <!-- TODO ngắn: chép phần in đậm của kịch bản gốc vào dòng dưới (đang để nguyên lời) -->
 ngắn: Tập cuối. Phần mà người ta kể nhiều nhất, và hiểu ít nhất.
 âm: Gió lùa, đèn lách tách
-chờ: 3
-giữ: 2
+chờ: 3.5
+giữ: 1.2
 
 ## 0:20–0:45 ★ duoi-hang-thach
 hình: Dưới hang: Thạch Sanh giết đại bàng, phá cũi cứu thái tử Thủy Tề và được tặng cây đàn thần.
@@ -85,7 +85,9 @@ ngắn: Nó tha. Nó bảo: 'Anh về quê mà sống.' Tôi biết nó thật l
 
 ## 4:40–5:00 hai-me-con
 hình: Hai mẹ con dắt nhau đi trên đường quê, mẹ già nắm tay Lý Thông. Trời còn nắng.
-lời: Trên đường về, mẹ tôi nắm tay tôi: 'Thôi con ạ, về quê bán rượu, mẹ con mình lại như xưa.' Tôi đã tin. Trong một quãng đường ngắn, tôi đã tin.
+lời: Trên đường về, mẹ tôi nắm tay tôi.
+[mẹ] Thôi con ạ, về quê bán rượu, mẹ con mình lại như xưa.
+Tôi đã tin. Trong một quãng đường ngắn, tôi đã tin.
 âm: Sáo trúc ấm, rồi gió nổi
 
 ## 5:00–5:15 ★ troi-noi-giong
@@ -113,4 +115,4 @@ ngắn: Tôi là Lý Thông. Tôi đã sai, nhiều lần. Nhưng tôi chỉ là
 hình: Màn đen, chữ hiện: "Mùa 2: Thủy Tinh – Mỗi năm một lần".
 lời: (không lời)
 âm: Tiếng sóng nước dâng lên
-giữ: 6
+giữ: 3
