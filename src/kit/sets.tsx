@@ -437,7 +437,7 @@ export const BanyanTree: React.FC<{ x: number; y: number; size?: number; night?:
         {blobD.map((d, i) => <path key={`m${i}`} d={d} transform={`translate(${sway(i) + sun * 26},-22) scale(0.97)`} fill={mid} />)}
         {blobD.map((d, i) => <path key={`h${i}`} d={d} transform={`translate(${sway(i) + sun * 58},-52) scale(0.9)`} fill={hi} opacity={0.95} />)}
         {/* vệt tối giữa các chùm cho khối có chiều sâu (không kẻ viền đen) */}
-        {blobs.map(([bx, by, r], i) => <path key={`c${i}`} d={`M ${bx - r * 0.7},${by + r * 0.55} Q ${bx},${by + r * 0.85} ${bx + r * 0.7},${by + r * 0.55}`} stroke={mixHex(dark, '#000', 0.3)} strokeWidth={6} fill="none" opacity={0.35} transform={`translate(${sway(i)},0)`} />)}
+        {blobs.map(([bx, by, r], i) => <path key={`c${i}`} d={`M ${bx - r * 0.7},${by + r * 0.55} Q ${bx},${by + r * 0.85} ${bx + r * 0.7},${by + r * 0.55}`} stroke={mixHex(dark, '#000000', 0.3)} strokeWidth={6} fill="none" opacity={0.35} transform={`translate(${sway(i)},0)`} />)}
         {/* lá lấp lánh phía nắng */}
         {Array.from({ length: 90 }, (_, i) => {
           const bi = i % blobs.length; const [bx, by, r] = blobs[bi]; const a = rnd(i * 5 + 3) * Math.PI * 2; const rr = r * (0.3 + rnd(i * 7) * 0.65);

@@ -72,7 +72,10 @@ const Clearing: React.FC<{ y: number }> = ({ y }) => {
 // =====================================================================================================
 // 0. Mở đầu: cận đèn dầu bùng sáng (tên series) → toàn cảnh căn nhà, Lý Thông già bên đèn → cận mặt "Hôm nay, đến lượt tôi"
 // =====================================================================================================
-export const MoDauC: React.FC<SceneProps> = ({ sc, q }) => {
+/** Cảnh mở đầu dùng chung mọi tập (đèn dầu bật sáng, Lý Thông già kể): `episode` = chữ dưới tiêu đề series. */
+export const makeMoDau = (episode: string): React.FC<SceneProps> => (p) => <MoDauBase {...p} episode={episode} />;
+export const MoDauC: React.FC<SceneProps> = (p) => <MoDauBase {...p} episode="Tập 1 – Gốc đa" />;
+const MoDauBase: React.FC<SceneProps & { episode: string }> = ({ sc, q, episode }) => {
   const f = useCurrentFrame();
   const size = useSize(); const V = size.vertical;
   const talk = useTalk(sc, q);
@@ -94,7 +97,7 @@ export const MoDauC: React.FC<SceneProps> = ({ sc, q }) => {
             <Motes box={[V ? 300 : 700, V ? 600 : 160, V ? 1000 : 1500, V ? 1200 : 700]} n={22} k={0.5 * lit} />
           </DepthCam>
         </Stage>
-        <CinemaSeriesTitle at={q.start + 34} out={s1 - 22} y={V ? 300 : 150} episode="Tập 1 – Gốc đa" />
+        <CinemaSeriesTitle at={q.start + 34} out={s1 - 22} y={V ? 300 : 150} episode={episode} />
       </Shot>
       {/* 2. toàn cảnh: căn nhà tranh phối cảnh góc, Lý Thông già ngồi chiếu, bóng hắt lên vách */}
       <Shot from={s1} to={s2}>

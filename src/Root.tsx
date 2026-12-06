@@ -7,6 +7,7 @@ import { FORMAT, type Cut } from './kit/theme';
 import { Episode, type SceneDef } from './kit/track';
 import { totalFrames, type Timing } from './kit/timing';
 import * as LyThong1 from './episodes/ly-thong-1/Episode';
+import * as LyThong2 from './episodes/ly-thong-2/Episode';
 import { Thumbnail, type ThumbProps } from './kit/thumb';
 import { SHEETS } from './sheets';
 import cap1 from './episodes/ly-thong-1/caption.json';
@@ -24,7 +25,7 @@ const THUMBS: [string, ThumbProps][] = [
 
 type Mod = { TIMING: { long: Timing; short: Timing }; SCENES: SceneDef[] };
 /** Thêm tập mới: import module Episode.tsx của tập và thêm một dòng ở đây. */
-const EPISODES: [string, Mod][] = [['ly-thong-1', LyThong1]];
+const EPISODES: [string, Mod][] = [['ly-thong-1', LyThong1], ['ly-thong-2', LyThong2]];
 
 const make = (id: string, mod: Mod, cut: Cut): React.FC => {
   const C: React.FC = () => (

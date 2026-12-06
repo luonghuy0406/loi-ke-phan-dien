@@ -1,7 +1,7 @@
 # Tập 2 – Miếu chằn tinh
-<!-- Lý Thông nói dối để Thạch Sanh đi canh miếu thay, vì anh tin chỉ người được trời che chở mới sống sót trở về. Sau đó anh mang đầu chằn tinh vào cung, tự đặt mạng mình vào thế nguy. Tập kết thúc khi công chúa bị đại bàng bắt. Bản dài khoảng 5 phút 50 giây. -->
-@kể = Đức Trí, tốc độ 0.95
-@mẹ = Mai Anh, tốc độ 0.95
+<!-- Lý Thông nói dối để Thạch Sanh đi canh miếu thay, vì anh tin chỉ người được trời che chở mới sống sót trở về. Sau đó anh mang đầu chằn tinh vào cung, tự đặt mạng mình vào thế nguy. Tập kết thúc khi công chúa bị đại bàng bắt. Nhịp nhanh (đọc 1.1, nghỉ 0.25 s). -->
+@kể = Đức Trí, tốc độ 1.1
+@mẹ = Mai Anh, tốc độ 1.1
 @mở = Tôi đã nói dối em mình. Đây là lý do.
 @tiếp = Tập 3: Cửa hang
 
@@ -11,8 +11,8 @@ lời: Tập trước, tôi dừng ở đêm đến lượt nhà tôi nộp mạ
 <!-- TODO ngắn: chép phần in đậm của kịch bản gốc vào dòng dưới (đang để nguyên lời) -->
 ngắn: Tập trước, tôi dừng ở đêm đến lượt nhà tôi nộp mạng. Các bạn biết tôi đã làm gì. Tôi đã nói dối em mình. Tôi không chối. Nhưng hãy nghe tôi nói vì sao.
 âm: Nhạc chủ đề nhỏ dần
-chờ: 3
-giữ: 2
+chờ: 1.5
+giữ: 1.2
 
 ## 0:20–0:45 hoi-tuong-nam
 hình: Hồi tưởng: những năm trước, từng gia đình trong làng đưa người thân đến miếu. Tiếng khóc, cửa miếu đóng sập.
@@ -106,4 +106,4 @@ lời: Còn bạn, nếu không có Bụt, bạn sẽ làm gì?
 <!-- TODO ngắn: chép phần in đậm của kịch bản gốc vào dòng dưới (đang để nguyên lời) -->
 ngắn: Còn bạn, nếu không có Bụt, bạn sẽ làm gì?
 âm: Nhạc chủ đề
-giữ: 6
+giữ: 3

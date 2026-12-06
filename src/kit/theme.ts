@@ -66,6 +66,9 @@ export const STROKE = { outline: 4.5, bold: 5, regular: 4.5, thin: 2.2, detail: 
 
 export function mixHex(a: string, b: string, t: number): string {
   const k = Math.max(0, Math.min(1, t));
+  // mã 3 chữ số (#fff) → 6 chữ số, kẻo ra NaN = đen
+  const full = (h: string) => (h.length === 4 ? `#${h[1]}${h[1]}${h[2]}${h[2]}${h[3]}${h[3]}` : h);
+  a = full(a); b = full(b);
   const p = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);
   const c = (i: number) => Math.round(p(a, i) + (p(b, i) - p(a, i)) * k).toString(16).padStart(2, '0');
   return `#${c(1)}${c(3)}${c(5)}`;

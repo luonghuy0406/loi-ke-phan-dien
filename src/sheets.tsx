@@ -1,6 +1,7 @@
 // Trang kit để duyệt: mỗi trang một ảnh 1920×1080 (nhân vật, biểu cảm, cử chỉ, bối cảnh, đạo cụ, chữ & màu).
 //   node tools/sheets.mjs   → renders/kit/*.png
 import React from 'react';
+import { Mieu, ChanTinh, GoldBow, HeadTray, Eagle, PalaceHall } from './kit/legend';
 import { AbsoluteFill } from 'remotion';
 import { C, FONT, W, H } from './kit/theme';
 import { Stage, Paper, Night, Camera } from './kit/paper';
@@ -301,7 +302,50 @@ export const SheetQA: React.FC = () => (
   </Stage>
 );
 
+
+// ---------------- QA tập 2: vai và đạo cụ mới ----------------
+export const SheetQA2: React.FC = () => (
+  <Stage>
+    <Paper tone="#3A3530" />
+    <SceneLight side={1} kind="lamp" k={0.9}>
+      <Person x={180} y={1000} size={0.8} role="vua" view="front" face="smile" />
+      <Person x={480} y={1000} size={0.8} role="lyThongQuan" view="threeQuarter" facing="right" />
+      <Person x={780} y={1000} size={0.8} role="congChua" view="threeQuarter" facing="left" />
+      <Person x={1080} y={1000} size={0.8} role="thachSanh" holding="head" view="front" halo />
+      <Person x={1380} y={1000} size={0.8} role="lyThong" holding="paper" view="threeQuarter" facing="left" face="sad" />
+      <Person x={1680} y={1000} size={0.8} role="lyThong" pose="kneel" holding="head" view="threeQuarter" facing="right" face="fear" />
+      <Person x={180} y={480} size={0.8} role="linh" holding="spear" view="threeQuarter" facing="left" />
+      <Person x={480} y={480} size={0.8} role="quan" view="front" />
+      <Person x={780} y={480} size={0.8} role="me" view="threeQuarter" facing="right" face="sad" />
+    </SceneLight>
+  </Stage>
+);
+
+
+// ---------------- kit truyền thuyết (tập 2): miếu, chằn tinh, cung vàng, mâm, đại bàng, điện ----------------
+export const SheetLegend: React.FC = () => (
+  <Stage>
+    <Paper tone="#2E2B2A" />
+    <SceneLight side={1} kind="lamp" k={0.9}>
+      <Mieu x={330} y={520} size={0.55} night />
+      <ChanTinh x={830} y={520} size={0.5} lunge={0.6} />
+      <ChanTinh x={1130} y={520} size={0.42} silhouette color="#000" flip />
+      <GoldBow x={1460} y={300} s={0.75} rot={-10} />
+      <HeadTray x={1720} y={480} s={0.7} />
+      <Person x={1600} y={1040} size={0.6} role="thachSanh" holding="head" view="threeQuarter" facing="left" halo />
+      <Eagle x={420} y={800} s={0.36}><Person x={0} y={260} size={0.4} role="congChua" view="threeQuarter" facing="left" face="fear" /></Eagle>
+      <Eagle x={980} y={760} s={0.3} silhouette flip />
+    </SceneLight>
+  </Stage>
+);
+export const SheetHall: React.FC = () => (
+  <Stage><SceneLight side={1} kind="lamp" k={0.8}><PalaceHall /></SceneLight></Stage>
+);
+
 export const SHEETS: [string, React.FC][] = [
+  ['kit-truyen-thuyet', SheetLegend],
+  ['kit-dien', SheetHall],
+  ['kit-qa2', SheetQA2],
   ['kit-qa', SheetQA],
   ['kit-goc-nhin', SheetViews], ['kit-rig', SheetRig], ['kit-phong', SheetRoom], ['kit-can-canh', SheetInserts],
   ['kit-nhan-vat', SheetCharacters], ['kit-bieu-cam', SheetFaces], ['kit-tu-the', SheetPoses],

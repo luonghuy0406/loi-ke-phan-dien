@@ -17,44 +17,7 @@ import { SceneLight } from '../../characters/Cel';
 import type { SceneProps } from '../../kit/track';
 import type { Cues } from '../../kit/timing';
 import { DarkBackdrop } from './cinematic';
-
-const END = 1e6;
-type Cut = [number | null, React.ReactNode];
-/** Dãy cú máy: [khung bắt đầu | null (bỏ), nội dung]. Cú đầu luôn bắt đầu từ đầu cảnh. */
-const Cuts: React.FC<{ shots: Cut[] }> = ({ shots }) => {
-  const list = shots.filter(([t]) => t !== null) as [number, React.ReactNode][];
-  return (
-    <AbsoluteFill>
-      {list.map(([t, n], i) => <Shot key={i} from={i === 0 ? -END : t} to={i + 1 < list.length ? list[i + 1][0] : END}>{n}</Shot>)}
-    </AbsoluteFill>
-  );
-};
-/** Khung của chữ nếu có trong lời cảnh này (bản ngắn có thể không có). */
-const at = (q: Cues, w: string, off = 0) => (q.has(w) ? q.cue(w) + off : null);
-const cam = (f0: number, f1: number, z0: number, z1: number, x0: number, y0: number, x1 = x0, y1 = y0): [number, number, number, number][] => [[f0, z0, x0, y0], [f1, z1, x1, y1]];
-
-/** Mặt bàn gỗ tối dưới đèn (cho cận đồ vật). */
-/** Quầng sáng mềm (gradient tỏa, không có mép tròn cứng). */
-const Glow: React.FC<{ cx: number; cy: number; r: number; color: string; opacity?: number }> = ({ cx, cy, r, color, opacity = 1 }) => {
-  const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
-  return (
-    <g opacity={opacity}>
-      <defs><radialGradient id={`g${id}`}><stop offset="0" stopColor={color} stopOpacity={1} /><stop offset="0.45" stopColor={color} stopOpacity={0.45} /><stop offset="1" stopColor={color} stopOpacity={0} /></radialGradient></defs>
-      <circle cx={cx} cy={cy} r={r} fill={`url(#g${id})`} />
-    </g>
-  );
-};
-
-const Table: React.FC<{ y: number }> = ({ y }) => {
-  const { W, H } = useSize();
-  return (
-    <g>
-      <rect x={-400} y={y} width={W + 800} height={H} fill="#4A3424" />
-      {Array.from({ length: 14 }, (_, i) => <path key={i} d={`M -400,${y + 20 + i * 38} Q ${W / 2},${y + 10 + i * 40 + rnd(i) * 20} ${W + 400},${y + 24 + i * 38}`} stroke="#2E2018" strokeWidth={2} fill="none" opacity={0.6} />)}
-      <rect x={-400} y={y} width={W + 800} height={10} fill="#7A5A3C" opacity={0.6} />
-    </g>
-  );
-};
+import { Cuts, at, cam, Glow, Table } from '../../kit/cuts';
 
 // =====================================================================================================
 // 1. Trang sách: sách cổ tích dưới đèn, gió lật trang → cận hình minh hoạ "kẻ lấp hang" → bàn tay già đặt lên trang sách

@@ -178,14 +178,15 @@ export const Head: React.FC<HeadProps> = ({ cx, cy, th, role, L, face, look, tal
     <g>
       <Cel d={smoothPath(Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return [bunX + Math.cos(a) * bunR, cy - R * 1.02 + Math.sin(a) * bunR * 0.9] as V2; }))}
         fill={L.hair === 'princess' ? '#2C2321' : hairC} light={light} off={5} rimW={2} />
-      <path d={`M ${bunX - 9},${cy - R * 1.06} q 9,-6 18,0`} stroke={mixHex(hairC, '#fff', 0.25)} strokeWidth={DET} fill="none" />
+      <path d={`M ${bunX - 9},${cy - R * 1.06} q 9,-6 18,0`} stroke={mixHex(hairC, '#ffffff', 0.25)} strokeWidth={DET} fill="none" />
       {L.hair !== 'old' && <path d={`M ${bunX - 24},${cy - R * 0.96} L ${bunX + 24},${cy - R * 1.16}`} stroke={L.hair === 'princess' ? C.hoe : '#6B4A2E'} strokeWidth={4} strokeLinecap="round" />}
       {L.hair === 'princess' && <circle cx={bunX + 24} cy={cy - R * 1.16} r={5} fill={C.son} stroke={ink} strokeWidth={DET} />}
     </g>
   );
 
   // ---- tóc: vùng trên đường chân tóc, cắt theo bao đầu nở ra ----
-  const hasCapHair = !['quan', 'crown', 'non'].includes(L.hair);
+  // đội mũ/mũ miện: nhìn từ sau vẫn phải có tóc phủ gáy dưới mũ, không lộ mảng da như mặt trơn
+  const hasCapHair = !['quan', 'crown', 'non'].includes(L.hair) || Math.cos(th) < -0.2;
   const hairPoly: V2[] = [];
   for (let i = 0; i <= 40; i++) {
     const p = -Math.PI / 2 + (i / 40) * Math.PI;
@@ -210,7 +211,7 @@ export const Head: React.FC<HeadProps> = ({ cx, cy, th, role, L, face, look, tal
       </defs>
       <g clipPath={`url(#hv${uid})`}>
         <Cel d={hairArea} fill={hairFill} light={light} off={11} rimW={3} sw={0}>
-          {L.hair !== 'kid' && <path d={strands} stroke={mixHex(hairFill, grey ? '#6B645C' : '#000', 0.35)} strokeWidth={DET} fill="none" />}
+          {L.hair !== 'kid' && <path d={strands} stroke={mixHex(hairFill, grey ? '#6B645C' : '#000000', 0.35)} strokeWidth={DET} fill="none" />}
           {L.hair !== 'kid' && L.hair !== 'khan' && <path d={`M ${cx + light.key * R * 0.1},${cy - R * 0.92} Q ${cx + light.key * R * 0.6},${cy - R * 0.9} ${cx + light.key * R * 0.86},${cy - R * 0.55}`} stroke={lift(hairFill, 0.35)} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.55} />}
         </Cel>
         <path d={hairLineD} stroke={ink} strokeWidth={L.hair === 'kid' ? DET * 0.7 : DET * 1.2} fill="none" opacity={L.hair === 'kid' ? 0.4 : 1} />
@@ -594,7 +595,7 @@ export const Person: React.FC<PersonProps> = ({ x, y, role, size = 1, pose = 'st
 
   // ---------------- tay (3D giả) ----------------
   const ap: ArmsPose = pose === 'bow' && (arms === undefined || arms === 'pray') ? { g: { u: [26, 40], f: [10, 60] }, o: { u: [26, 40], f: [10, 60] } }
-    : armsOf(arms ?? (holding === 'pole' || holding === 'baskets' || holding === 'firewood' ? 'carry' : holding === 'bowl' || holding === 'cup' || holding === 'goldbag' || holding === 'head' ? 'offer' : holding === 'axe' ? 'fist' : 'down'));
+    : armsOf(arms ?? (holding === 'pole' || holding === 'baskets' || holding === 'firewood' ? 'carry' : holding === 'bowl' || holding === 'cup' || holding === 'goldbag' ? 'offer' : holding === 'axe' ? 'fist' : 'down'));
   const gSide = th > 0.05 ? -1 : 1; // tay cử chỉ: tay gần máy khi quay nghiêng; chính diện: bên phải màn hình
   const walkSwing = pose === 'walk' && arms === undefined && holding === 'none';
   const fistAll = arms === 'fist' || holding === 'axe' || holding === 'spear' || holding === 'cane';
@@ -815,6 +816,40 @@ const Jar: React.FC<{ x: number; y: number; s?: number; color?: string }> = ({ x
   </g>
 );
 
+/** Thủ cấp chằn tinh (đạo cụ rời): sừng cong, bờm rối, mắt lồi đồng tử dọc, nanh; vệt máu khô (không phô máu me).
+ *  (x, y) = tâm mặt, `s` tỉ lệ, `rot` nghiêng, `dead` mắt lờ đờ. Dùng cho: xách tay, đặt mâm dâng vua, cận cảnh. */
+export const ChanTinhHead: React.FC<{ x: number; y: number; s?: number; rot?: number; dead?: boolean }> = ({ x, y, s = 1, rot = 0, dead = true }) => {
+  const skinO = '#4F5E3A'; const skinD = mixHex(skinO, ink, 0.4);
+  return (
+    <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
+      {Array.from({ length: 11 }, (_, i) => { const a = -2.7 + i * 0.27; return <path key={i} d={`M ${Math.cos(a) * 60},${Math.sin(a) * 60} q ${Math.cos(a) * 40 + (i % 2 ? 12 : -12)},${Math.sin(a) * 30} ${Math.cos(a) * 70},${Math.sin(a) * 70 + 50}`} stroke={ink} strokeWidth={12} fill="none" strokeLinecap="round" />; })}
+        {/* sừng */}
+        {[-1, 1].map((sd) => <g key={sd}><path d={`M ${sd * 34},-58 Q ${sd * 70},-110 ${sd * 40},-150 Q ${sd * 60},-104 ${sd * 18},-66 Z`} fill="#D9CDB0" stroke={ink} strokeWidth={SW} strokeLinejoin="round" />
+          {[0, 1, 2].map((k) => <path key={k} d={`M ${sd * (30 + k * 6)},${-76 - k * 20} l ${sd * 14},-4`} stroke={ink} strokeWidth={2} />)}</g>)}
+        <path d="M -78,0 Q -86,-62 -40,-74 Q 0,-86 40,-74 Q 86,-62 78,0 Q 70,40 40,56 Q 0,66 -40,56 Q -70,40 -78,0 Z" fill={skinO} stroke={ink} strokeWidth={SW} strokeLinejoin="round" />
+        {/* trán nhăn, mày rậm chau */}
+        <path d="M -40,-56 q 20,-8 40,0 q 20,-8 40,0 M -34,-46 q 34,-10 68,0" stroke={skinD} strokeWidth={3} fill="none" />
+        <path d="M -52,-30 L -10,-16 L -12,-28 Z M 52,-30 L 10,-16 L 12,-28 Z" fill={ink} stroke={ink} strokeWidth={3} strokeLinejoin="round" />
+        {/* mắt lồi đỏ ngầu, đồng tử dọc */}
+        {[-1, 1].map((sd) => <g key={sd} transform={`translate(${sd * 28},-6)`}>
+          <ellipse rx={16} ry={13} fill="#E8D27A" stroke={ink} strokeWidth={3} />
+          <path d="M -12,-2 l 6,2 M 10,4 l -6,-1 M -8,8 l 5,-3" stroke={C.son} strokeWidth={1.6} />
+          <ellipse rx={3.4} ry={10} fill={ink} />
+        </g>)}
+        {/* mũi phồng */}
+        <path d="M -14,14 Q 0,2 14,14 Q 10,22 0,20 Q -10,22 -14,14 Z" fill={skinD} stroke={ink} strokeWidth={2.6} />
+        {/* miệng há, nanh */}
+        <path d="M -48,30 Q 0,22 48,30 Q 40,58 0,60 Q -40,58 -48,30 Z" fill="#3A1410" stroke={ink} strokeWidth={3} />
+        <path d="M -40,30 L -32,50 L -24,30 M 24,30 L 32,50 L 40,30 M -12,30 L -6,40 L 0,30 L 6,40 L 12,30" fill="#EDE3C8" stroke={ink} strokeWidth={2.2} strokeLinejoin="round" />
+        <path d="M -30,58 L -24,44 L -18,58 M 18,58 L 24,44 L 30,58" fill="#EDE3C8" stroke={ink} strokeWidth={2.2} strokeLinejoin="round" />
+        {/* sẹo + vệt máu khô ở cổ */}
+        <path d="M 46,-40 l 18,30 M 50,-30 l 8,-4 M 56,-20 l 8,-4" stroke={skinD} strokeWidth={3} />
+        <path d="M -40,56 Q 0,74 40,56 L 34,64 L 26,80 L 20,64 L 0,70 L -14,86 L -18,66 L -34,64 Z" fill="#5A1A14" stroke={ink} strokeWidth={2.4} strokeLinejoin="round" />
+      {dead && [-1, 1].map((sd) => <path key={sd} d={`M ${sd * 28 - 17},${-14} Q ${sd * 28},${-4} ${sd * 28 + 17},${-14} L ${sd * 28 + 17},-20 L ${sd * 28 - 17},-20 Z`} fill={skinD} stroke={ink} strokeWidth={2.4} />)}
+    </g>
+  );
+};
+
 function holdingEl(h: Holding, lh: [number, number], rh: [number, number], shY: number, fx: number, jars: [number, number], frame: number): { back: React.ReactNode; front: React.ReactNode } {
   const none = { back: null, front: null };
   if (h === 'none') return none;
@@ -946,37 +981,12 @@ function holdingEl(h: Holding, lh: [number, number], rh: [number, number], shY: 
     return { back: null, front: <g transform={`translate(${x},${y})`}><circle r={10} fill={C.hoe} stroke={ink} strokeWidth={3} /><rect x={-3} y={-3} width={6} height={6} fill={ink} /></g> };
   }
   if (h === 'head') {
-    const cx = (lh[0] + rh[0]) / 2; const cy = Math.min(lh[1], rh[1]) - 40;
-    const skinO = '#4F5E3A'; const skinD = mixHex(skinO, ink, 0.4);
-    // thủ cấp chằn tinh: sừng cong, tóc bờm rối, mắt lồi đỏ ngầu, mũi phồng, hàm răng nanh, sẹo; máu khô sẫm (không phô máu me)
-    return { back: (
-      <g transform={`translate(${cx},${cy})`}>
-        {Array.from({ length: 11 }, (_, i) => { const a = -2.7 + i * 0.27; return <path key={i} d={`M ${Math.cos(a) * 60},${Math.sin(a) * 60} q ${Math.cos(a) * 40 + (i % 2 ? 12 : -12)},${Math.sin(a) * 30} ${Math.cos(a) * 70},${Math.sin(a) * 70 + 50}`} stroke={ink} strokeWidth={12} fill="none" strokeLinecap="round" />; })}
-      </g>
-    ), front: (
-      <g transform={`translate(${cx},${cy})`}>
-        {/* sừng */}
-        {[-1, 1].map((sd) => <g key={sd}><path d={`M ${sd * 34},-58 Q ${sd * 70},-110 ${sd * 40},-150 Q ${sd * 60},-104 ${sd * 18},-66 Z`} fill="#D9CDB0" stroke={ink} strokeWidth={SW} strokeLinejoin="round" />
-          {[0, 1, 2].map((k) => <path key={k} d={`M ${sd * (30 + k * 6)},${-76 - k * 20} l ${sd * 14},-4`} stroke={ink} strokeWidth={2} />)}</g>)}
-        <path d="M -78,0 Q -86,-62 -40,-74 Q 0,-86 40,-74 Q 86,-62 78,0 Q 70,40 40,56 Q 0,66 -40,56 Q -70,40 -78,0 Z" fill={skinO} stroke={ink} strokeWidth={SW} strokeLinejoin="round" />
-        {/* trán nhăn, mày rậm chau */}
-        <path d="M -40,-56 q 20,-8 40,0 q 20,-8 40,0 M -34,-46 q 34,-10 68,0" stroke={skinD} strokeWidth={3} fill="none" />
-        <path d="M -52,-30 L -10,-16 L -12,-28 Z M 52,-30 L 10,-16 L 12,-28 Z" fill={ink} stroke={ink} strokeWidth={3} strokeLinejoin="round" />
-        {/* mắt lồi đỏ ngầu, đồng tử dọc */}
-        {[-1, 1].map((sd) => <g key={sd} transform={`translate(${sd * 28},-6)`}>
-          <ellipse rx={16} ry={13} fill="#E8D27A" stroke={ink} strokeWidth={3} />
-          <path d="M -12,-2 l 6,2 M 10,4 l -6,-1 M -8,8 l 5,-3" stroke={C.son} strokeWidth={1.6} />
-          <ellipse rx={3.4} ry={10} fill={ink} />
-        </g>)}
-        {/* mũi phồng */}
-        <path d="M -14,14 Q 0,2 14,14 Q 10,22 0,20 Q -10,22 -14,14 Z" fill={skinD} stroke={ink} strokeWidth={2.6} />
-        {/* miệng há, nanh */}
-        <path d="M -48,30 Q 0,22 48,30 Q 40,58 0,60 Q -40,58 -48,30 Z" fill="#3A1410" stroke={ink} strokeWidth={3} />
-        <path d="M -40,30 L -32,50 L -24,30 M 24,30 L 32,50 L 40,30 M -12,30 L -6,40 L 0,30 L 6,40 L 12,30" fill="#EDE3C8" stroke={ink} strokeWidth={2.2} strokeLinejoin="round" />
-        <path d="M -30,58 L -24,44 L -18,58 M 18,58 L 24,44 L 30,58" fill="#EDE3C8" stroke={ink} strokeWidth={2.2} strokeLinejoin="round" />
-        {/* sẹo + vệt máu khô ở cổ */}
-        <path d="M 46,-40 l 18,30 M 50,-30 l 8,-4 M 56,-20 l 8,-4" stroke={skinD} strokeWidth={3} />
-        <path d="M -40,56 Q 0,74 40,56 L 34,64 L 26,80 L 20,64 L 0,70 L -14,86 L -18,66 L -34,64 Z" fill="#5A1A14" stroke={ink} strokeWidth={2.4} strokeLinejoin="round" />
+    // xách thủ cấp bằng tay phải buông thõng bên hông (nắm bờm), không che mặt người cầm
+    const [hx, hy] = rh;
+    return { back: null, front: (
+      <g>
+        {[-10, 0, 10].map((o) => <path key={o} d={`M ${hx + o * 0.4},${hy + 4} Q ${hx + o},${hy + 30} ${hx + o * 2.2},${hy + 48}`} stroke={ink} strokeWidth={7} fill="none" strokeLinecap="round" />)}
+        <ChanTinhHead x={hx + 6} y={hy + 78} s={0.5} rot={9} />
       </g>
     ) };
   }
