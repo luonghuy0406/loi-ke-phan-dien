@@ -65,15 +65,13 @@ Giữ luật Mùa 1: 2D cel-shaded, 100% code, mỗi cảnh 3–5 cú máy.
 
 ## Giọng đọc
 
-Chưa chọn. Phải hỏi người dùng chọn giọng VieNeu cho từng vai trước khi chạy `npm run voice`:
+Đã chốt ngày 2026-12-08, tốc độ 1.0 (nhịp vừa như Mùa 1):
 
-| Vai | Thẻ | Gợi ý tìm |
+| Vai | Thẻ | Giọng |
 |---|---|---|
-| Thủy Tinh (người kể) | `@kể` | nam, trầm, lạnh |
-| Mị Nương | `@mị` | nữ, trẻ, nhẹ |
-| Vua Hùng | `@vua` | nam, già, uy |
-
-Tốc độ 1.0 (nhịp vừa như Mùa 1).
+| Thủy Tinh (người kể) | `@kể` | Thanh Bình (nam, giọng Bắc, phong cách kể chuyện) |
+| Vua Hùng | `@vua` | Minh Đức (nam, giọng Bắc, phong cách tin tức) |
+| Mị Nương | `@mị` | Ngọc Linh (nữ, giọng Bắc, phong cách kể chuyện) |
 
 ## Các tập
 

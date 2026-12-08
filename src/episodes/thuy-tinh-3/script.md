@@ -2,9 +2,9 @@
 <!-- Mùa 2: Thủy Tinh. Thủy Tinh đến cổng Phong Châu khi Sơn Tinh đã rước Mị Nương đi. Cơn giận, trận lũ, cuộc chiến nước dâng núi cao.
      Chi tiết bị bỏ qua: Mị Nương nói đúng một câu lúc ra khỏi cổng, không ai nghe; và nước của Thủy Tinh cuốn cả những người vô tội. Thủy Tinh nhận mình sai.
      Tập kết thúc khi Thủy Tinh rút quân, nhìn lại thành Phong Châu nổi giữa biển nước.
-     GIỌNG CHƯA CHỌN: hỏi người dùng giọng cho @kể (Thủy Tinh), @mị (Mị Nương) trước khi chạy npm run voice. -->
-@kể = CHƯA CHỌN, tốc độ 1.0
-@mị = CHƯA CHỌN, tốc độ 1.0
+     Giọng đã chốt (2026-12-08): Thủy Tinh = Thanh Bình, vua Hùng = Minh Đức, Mị Nương = Ngọc Linh. -->
+@kể = Thanh Bình, tốc độ 1.0
+@mị = Ngọc Linh, tốc độ 1.0
 @mở = Tôi đến muộn một buổi sáng. Và tôi đã làm điều không thể rút lại.
 @tiếp = Tập 4: Mỗi năm một lần
 

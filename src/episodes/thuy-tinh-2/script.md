@@ -2,9 +2,9 @@
 <!-- Mùa 2: Thủy Tinh. Vua đọc bảng sính lễ; Thủy Tinh nhận ra cả bảng là thứ của núi rừng và đồng ruộng. Một đêm chạy khắp nơi tìm voi chín ngà, gà chín cựa, ngựa chín hồng mao; không ai bán cho thần nước.
      Chi tiết bị bỏ qua: biển không có voi; và hạt nếp làm nên cơm nếp, bánh chưng lớn lên từ chính nước của Thủy Tinh.
      Tập kết thúc khi gà gáy, Thủy Tinh khởi hành với một thuyền ngọc trai thay cho voi ngựa.
-     GIỌNG CHƯA CHỌN: hỏi người dùng giọng cho @kể (Thủy Tinh), @vua trước khi chạy npm run voice. -->
-@kể = CHƯA CHỌN, tốc độ 1.0
-@vua = CHƯA CHỌN, tốc độ 1.0
+     Giọng đã chốt (2026-12-08): Thủy Tinh = Thanh Bình, vua Hùng = Minh Đức, Mị Nương = Ngọc Linh. -->
+@kể = Thanh Bình, tốc độ 1.0
+@vua = Minh Đức, tốc độ 1.0
 @mở = Voi chín ngà. Biển của tôi không có con voi nào.
 @tiếp = Tập 3: Buổi sáng
 

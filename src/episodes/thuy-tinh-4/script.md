@@ -2,8 +2,8 @@
 <!-- Mùa 2: Thủy Tinh. Tập cuối. Năm nào Thủy Tinh cũng trở lại. Người ta đắp đê, thờ Sơn Tinh, gọi đó là trả thù.
      Chi tiết bị bỏ qua: sau mỗi mùa lũ là một lớp phù sa; lúa nếp năm sau tốt hơn; bánh chưng mỗi Tết gói từ hạt nếp ấy. Thủy Tinh đến không phải để thắng.
      Kết bằng câu hỏi của mùa.
-     GIỌNG CHƯA CHỌN: hỏi người dùng giọng cho @kể (Thủy Tinh) trước khi chạy npm run voice. -->
-@kể = CHƯA CHỌN, tốc độ 1.0
+     Giọng đã chốt (2026-12-08): Thủy Tinh = Thanh Bình, vua Hùng = Minh Đức, Mị Nương = Ngọc Linh. -->
+@kể = Thanh Bình, tốc độ 1.0
 @mở = Năm nào tôi cũng đến. Người ta gọi đó là trả thù.
 @tiếp = Mùa 3: sắp ra mắt
 

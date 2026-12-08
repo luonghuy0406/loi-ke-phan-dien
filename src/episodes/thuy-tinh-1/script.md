@@ -1,9 +1,9 @@
 # Tập 1 – Lời cầu hôn
 <!-- Mùa 2: Thủy Tinh. Thủy Tinh kể về thế giới của nước, ngày nghe tin vua Hùng kén rể, chuyến đi lên thành Phong Châu, lần đầu gặp Sơn Tinh, và phút vua quyết định bằng một cuộc thi.
      Tập kết thúc khi vua hẹn: sáng mai ai đem sính lễ đến trước thì được rước Mị Nương. Chưa đọc bảng sính lễ (để dành tập 2).
-     GIỌNG CHƯA CHỌN: hỏi người dùng giọng cho @kể (Thủy Tinh), @vua trước khi chạy npm run voice. -->
-@kể = CHƯA CHỌN, tốc độ 1.0
-@vua = CHƯA CHỌN, tốc độ 1.0
+     Giọng đã chốt (2026-12-08): Thủy Tinh = Thanh Bình, vua Hùng = Minh Đức, Mị Nương = Ngọc Linh. -->
+@kể = Thanh Bình, tốc độ 1.0
+@vua = Minh Đức, tốc độ 1.0
 @mở = Tôi là Thủy Tinh. Tôi đến cầu hôn, không phải đến gây chiến.
 @tiếp = Tập 2: Sính lễ
 
