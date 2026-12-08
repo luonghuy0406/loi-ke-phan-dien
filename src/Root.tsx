@@ -12,6 +12,7 @@ import * as LyThong3 from './episodes/ly-thong-3/Episode';
 import * as LyThong4 from './episodes/ly-thong-4/Episode';
 import { Thumbnail, type ThumbProps } from './kit/thumb';
 import { SHEETS } from './sheets';
+import { AVATARS } from './brand';
 import cap1 from './episodes/ly-thong-1/caption.json';
 import cap2 from './episodes/ly-thong-2/caption.json';
 import cap3 from './episodes/ly-thong-3/caption.json';
@@ -50,6 +51,7 @@ export const RemotionRoot: React.FC = () => (
     ))}
     <Folder name="kit">
       {SHEETS.map(([id, C]) => <Composition key={id} id={id} component={C} durationInFrames={60} fps={30} width={1920} height={1080} />)}
+      {AVATARS.map(([id, C]) => <Composition key={id} id={id} component={C} durationInFrames={60} fps={30} width={1024} height={1024} />)}
     </Folder>
     <Folder name="bia">
       {THUMBS.map(([id, p]) => (
