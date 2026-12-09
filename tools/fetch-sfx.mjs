@@ -48,6 +48,13 @@ const WANT = {
   drip: [['water drip', 'dripping', 'drip'], 4, true],
   crackle: [['fire crackling', 'campfire', 'fire crackle'], 20, true],
   slam: [['door slam', 'slam'], 1.5],
+  // Mùa 2 (Thủy Tinh): nước, mưa, núi, sính lễ
+  rain: [['rain', 'rain ambience', 'rainfall'], 20, true],
+  waves: [['surf', 'waves', 'sea shore', 'beach'], 20, true],
+  bubbles: [['underwater bubbles', 'bubbles', 'underwater'], 12, true],
+  elephant: [['elephant trumpet', 'elephant', 'elephant call'], 4],
+  birds: [['birds singing', 'birdsong', 'bird chirp'], 20, true],
+  splash: [['splash water', 'water splash', 'plop'], 1.5],
 };
 
 /** Tệp đã chọn tay (nghe thử rồi): tên → tiêu đề File: trên Commons. Ưu tiên hơn tìm tự động. */

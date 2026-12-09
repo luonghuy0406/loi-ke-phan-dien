@@ -10,7 +10,7 @@ import { AbsoluteFill, Audio, Sequence, getInputProps, staticFile, useCurrentFra
 import { C, FONT, W, H, type Cut } from './theme';
 import { progress, ease } from './ease';
 import { sceneCues, sec, type Cues, type Timing, type TScene } from './timing';
-import { AutoSound, Sfx, type SfxCue } from './sound';
+import { SoundTrack, autoSounds, manualSounds, clampToEnd, type SfxCue, type SoundEvent } from './sound';
 import { Finish, SizeCtx, VERTICAL } from './paper';
 
 export type SceneProps = { sc: TScene; q: Cues; cut: Cut; dur: number };
@@ -128,9 +128,38 @@ const Hook: React.FC<{ text: string; end: number }> = ({ text, end }) => {
   );
 };
 
-/** Render cho pyVideoTrans Studio (`--props '{"studio":true}'`): chỉ hình + tiếng nền (hiệu ứng, không khí), không giọng đọc,
- *  không phụ đề cứng. Lời đọc và phụ đề do Studio dựng lại từng câu (tools/studio.mjs). */
+/** Render cho pyVideoTrans Studio (`--props '{"studio":true}'`): chỉ hình, không giọng đọc, không nhạc / tiếng hiệu ứng, không phụ đề cứng.
+ *  Lời đọc, phụ đề và từng tiếng (episodeSounds) do Studio dựng lại thành đoạn riêng để chỉnh tay (tools/pvt.mjs). */
 const STUDIO = Boolean((getInputProps() as { studio?: boolean }).studio);
+
+/** Cửa sổ khung hình của từng cảnh trong tập (gối nhau nửa màn chuyển cảnh ở hai đầu). */
+const sceneWindows = (timing: Timing, scenes: SceneDef[]) => {
+  const byId = new Map(scenes.map((d) => [d.id, d]));
+  const list = timing.scenes.map((sc) => {
+    const def = byId.get(sc.id);
+    if (!def) throw new Error(`Cảnh "${sc.id}" có trong timing nhưng chưa có trong SCENES của Episode.tsx`);
+    return { sc, def };
+  });
+  return list.map(({ sc, def }, i) => {
+    const enter = i === 0 ? 'cut' : (def.enter ?? 'fade');
+    const nextEnter = list[i + 1] ? (list[i + 1].def.enter ?? 'fade') : 'cut';
+    const tIn = T[enter]; const tOut = T[nextEnter];
+    const from = sec(sc.start) - Math.round(tIn / 2);
+    const to = list[i + 1] ? sec(list[i + 1].sc.start) + Math.round(tOut / 2) : sec(timing.duration) + 1;
+    return { sc, def, enter, nextEnter, tIn, tOut, from, dur: Math.max(1, to - from) };
+  });
+};
+
+/** Mọi tiếng của tập (nhạc, tiếng nền lặp, tiếng một lần tự động + đặt tay), theo khung toàn tập. */
+export function episodeSounds(timing: Timing, scenes: SceneDef[]): SoundEvent[] {
+  const manual = scenes.filter((d) => d.sfx).map((d) => d.id);
+  const hand = sceneWindows(timing, scenes).flatMap(({ sc, def, from, dur }) => {
+    if (!def.sfx) return [];
+    const base = Math.max(0, from);
+    return manualSounds(def.sfx(sceneCues(sc, from)), base, dur - (base - from), sc.id);
+  });
+  return clampToEnd([...autoSounds(timing, manual), ...hand], timing).sort((a, b) => a.from - b.from);
+}
 
 /** Một tập hoàn chỉnh (bản dài hoặc ngắn). */
 export const Episode: React.FC<{ timing: Timing; scenes: SceneDef[]; cut: Cut; audio: string }> = ({ timing, scenes, cut, audio }) => {
@@ -140,7 +169,7 @@ export const Episode: React.FC<{ timing: Timing; scenes: SceneDef[]; cut: Cut; a
     if (!def) throw new Error(`Cảnh "${sc.id}" có trong timing nhưng chưa có trong SCENES của Episode.tsx`);
     return { sc, def };
   });
-  const manual = scenes.filter((d) => d.sfx).map((d) => d.id);
+  const sounds = React.useMemo(() => episodeSounds(timing, scenes), [timing, scenes]);
   // độ đen của màn chuyển cảnh theo khung toàn tập (cùng công thức với Fade, lấy cảnh nằm trên cùng)
   const wins = list.map(({ sc, def }, i) => {
     const enter = i === 0 ? 'cut' : (def.enter ?? 'fade');
@@ -189,14 +218,13 @@ export const Episode: React.FC<{ timing: Timing; scenes: SceneDef[]; cut: Cut; a
                 </>
               )}
             </Fade>
-            {def.sfx && def.sfx(q).map(([at, name, v], k) => <Sfx key={k} at={at} name={name} volume={v} />)}
           </Sequence>
         );
       })}
       {cut !== 'long' && !STUDIO && <ShortCaptions timing={timing} skip={scenes.filter((d) => d.native).map((d) => d.id)} dim={blackAt} />}
       {cut === 'short' && timing.hook && <Sequence durationInFrames={sec(timing.hookEnd ?? 3) + 4}><Hook text={timing.hook} end={sec(timing.hookEnd ?? 3)} /></Sequence>}
       {!STUDIO && <Audio src={staticFile(audio)} />}
-      <AutoSound timing={timing} manual={manual} />
+      {!STUDIO && <SoundTrack timing={timing} events={sounds} />}
     </AbsoluteFill>
   );
 };

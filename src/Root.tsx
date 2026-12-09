@@ -4,7 +4,7 @@
 import React from 'react';
 import { Composition, Folder } from 'remotion';
 import { FORMAT, type Cut } from './kit/theme';
-import { Episode, type SceneDef } from './kit/track';
+import { Episode, episodeSounds, type SceneDef } from './kit/track';
 import { totalFrames, type Timing } from './kit/timing';
 import * as LyThong1 from './episodes/ly-thong-1/Episode';
 import * as LyThong2 from './episodes/ly-thong-2/Episode';
@@ -37,16 +37,18 @@ const make = (id: string, mod: Mod, cut: Cut): React.FC => {
   C.displayName = `${id}-${cut}`;
   return C;
 };
+/** Danh sách tiếng của tập trả về qua props (tools/pvt.mjs đọc bằng selectComposition để đưa sang Studio thành đoạn riêng). */
+const soundsOf = (mod: Mod, cut: 'long' | 'short') => () => ({ props: { sounds: episodeSounds(mod.TIMING[cut], mod.SCENES) } });
 const COMPS = EPISODES.map(([id, mod]) => ({ id, mod, long: make(id, mod, 'long'), short: make(id, mod, 'short'), doc: make(id, mod, 'doc') }));
 
 export const RemotionRoot: React.FC = () => (
   <>
     {COMPS.map(({ id, mod, long, short, doc }) => (
       <Folder key={id} name={id}>
-        <Composition id={id} component={long} durationInFrames={totalFrames(mod.TIMING.long)} {...FORMAT.long} />
-        <Composition id={`${id}-ngan`} component={short} durationInFrames={totalFrames(mod.TIMING.short)} {...FORMAT.short} />
+        <Composition id={id} component={long} durationInFrames={totalFrames(mod.TIMING.long)} {...FORMAT.long} defaultProps={{}} calculateMetadata={soundsOf(mod, 'long')} />
+        <Composition id={`${id}-ngan`} component={short} durationInFrames={totalFrames(mod.TIMING.short)} {...FORMAT.short} defaultProps={{}} calculateMetadata={soundsOf(mod, 'short')} />
         {/* bản dài khung dọc cho TikTok */}
-        <Composition id={`${id}-doc`} component={doc} durationInFrames={totalFrames(mod.TIMING.long)} {...FORMAT.doc} />
+        <Composition id={`${id}-doc`} component={doc} durationInFrames={totalFrames(mod.TIMING.long)} {...FORMAT.doc} defaultProps={{}} calculateMetadata={soundsOf(mod, 'long')} />
       </Folder>
     ))}
     <Folder name="kit">

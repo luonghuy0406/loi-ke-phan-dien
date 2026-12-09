@@ -22,3 +22,9 @@ Tất cả lấy từ Wikimedia Commons, giấy phép CC0 / Public domain (khôn
 | drum | [File:02 Taiko2 (short).oga](https://commons.wikimedia.org/wiki/File:02_Taiko2_(short).oga) | CC0 | English: Scott Harding's Taiko performed live by the Singapore Wind Symphony's Percussion Ensemble. Original uploader was Teohui at en.wikipedia. |
 | thunder | [File:Thunder and rain on a v.ogg](https://commons.wikimedia.org/wiki/File:Thunder_and_rain_on_a_v.ogg) | Public domain | ezwa |
 | water | [File:Water flowing pouring trickling.ogg](https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg) | Public domain | stephan |
+| rain | [File:Rain (1).ogg](https://commons.wikimedia.org/wiki/File:Rain_(1).ogg) | Public domain | ezwa |
+| waves | [File:Water over rocks as tide recedes.ogg](https://commons.wikimedia.org/wiki/File:Water_over_rocks_as_tide_recedes.ogg) | Public domain | earthcalling |
+| bubbles | [File:Water bubbles chortling.ogg](https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg) | Public domain | stephan |
+| elephant | [File:Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg) | CC0 | தகவலுழவன் |
+| birds | [File:Birds singing in garden.ogg](https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg) | Public domain | ezwa |
+| splash | [File:Bathtub water splashes.ogg](https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg) | Public domain | gradha |

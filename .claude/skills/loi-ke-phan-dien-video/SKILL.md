@@ -49,6 +49,9 @@ Tinh thần series (giọng kể, luật hình ảnh, chữ ký âm thanh): đ�
 - Phần còn lại (nhạc đàn bầu/sáo trúc và tiếng chưa có bản thu) tự tổng hợp: `npm run sound`; tiếng đã có bản thu thật thì bản tổng hợp chỉ ghi vào `public/sfx-synth/`.
 - Trước khi làm phim: render các trang kit (`node tools/sheets.mjs` → `renders/kit/`) và bản ngắn (`npm run render -- <tập> --cut short`) để người dùng duyệt; duyệt xong mới render bản dài.
 - Chữ: tiêu đề Charm (nét bút lông), chữ đọc Alegreya (sách truyện), nhãn nhỏ Alegreya SC — `FONT` trong `src/kit/theme.ts`.
+- **Sau khi thêm/đổi tệp âm thanh** (`npm run sound`, `fetch-sfx`): chạy `node tools/audio-prep.mjs`. Nó (1) biến nhạc + tiếng nền lặp thành vòng lặp liền (bỏ mờ vào/ra sẵn có, san phẳng tiếng nền, crossfade đuôi vào đầu; bản gốc ở `.cache/audio-orig/`) và (2) đo LUFS + độ dài mọi tệp vào `src/kit/audio-meta.json`. `LEVEL` trong `sound.tsx` là mức **so với giọng** (0.3 ≈ −10 dB) nhờ bù theo số đo này; tệp mới chưa đo thì không được bù.
+- Luật trộn (`src/kit/sound.tsx`): một dòng nhạc nền liền cả tập (cảnh không ghi nhạc giữ nhạc đang chơi; chỉ đổi khi `âm:` ghi rõ nhạc lặp khác, hoà 3 s); câu nhạc một lần (đàn bầu, nhạc chủ đề) phát hết tệp, nhạc nền hạ xuống bên dưới; tiếng nền cùng tên ở cảnh liền nhau gộp một đoạn; cảnh "Im lặng" còn tiếng phòng rất nhỏ; mọi tiếng tắt dần về 0 ở khung cuối. Né lời −4,4 dB (nhạc) / −3 dB (nền), hạ 0,3 s trước câu, nâng 1 s sau câu, nghỉ < 1,2 s không nâng — cùng công thức với Studio (`studio/editor.py`, `frontend/src/lib/sfx.ts`). Mỗi câu thoại mờ vào/ra 8–12 ms khi ghép `voice.wav`.
+- Soát tiếng: render chỉ tiếng `npx remotion render src/index.ts <tập> out.wav --codec=wav`, trừ `voice.wav` ra để nghe/đo riêng phần nền (nền nên thấp hơn giọng ~12 dB, không có chỗ câm tuyệt đối, không tắt cụt).
 - Cột `âm:` tự thành nhạc + tiếng nền theo từ khoá (`src/kit/sound.tsx`, `MUSIC_WORDS`/`SFX_WORDS`). Thêm từ khoá ở đó khi kịch bản dùng cách gọi mới. Cảnh "Im lặng" không có nhạc.
 - Tiếng cần đúng khung (vỡ vò, xu rơi, chuông khi trời ra tay): `sfx: (q) => [[q.cue('chữ'), 'shatter'], …]` trong `SCENES`; có `sfx` thì tiếng một lần tự động của cảnh đó bị bỏ.
 - **Chữ ký series: `bell` (chuông chùa ngân xa) mỗi khi trời giúp người được chọn** — đặt đúng khoảnh khắc phép màu, không dùng ở chỗ khác.
@@ -86,14 +89,15 @@ Tinh thần series (giọng kể, luật hình ảnh, chữ ký âm thanh): đ�
 
 ## Chỉnh tay trong pyVideoTrans Studio (`../translation/pyvideotrans`)
 - Đưa một bản sang Studio: `npm run pvt -- <tập> --cut long|doc|short`.
-  - Mỗi cảnh được render thành clip riêng, có tiếng nền nhưng không có giọng đọc và không có phụ đề cứng (input prop `studio: true`).
+  - Mỗi cảnh được render thành clip riêng, chỉ có hình: không giọng đọc, không nhạc hay hiệu ứng, không phụ đề cứng (input prop `studio: true`).
+  - Âm thanh KHÔNG gộp vào cảnh. Mỗi tiếng (nhạc, tiếng nền lặp, hiệu ứng một lần) là một sự kiện trong `episodeSounds()` (`src/kit/track.tsx`). Bản Remotion phát đúng danh sách này; `pvt.mjs` đọc nó qua `calculateMetadata` (props.sounds), chép file vào `sound/` và ghi vào manifest.
   - Giọng từng câu được cắt từ voice.wav.
   - Gói nằm ở `pvt/<tập>-<cut>/`, sau đó được nhập thành dự án nhiều clip.
 - Nếu Studio đang chạy, gói được nhập qua `POST /api/remotion/import`. Nếu không, gói được ghi thẳng vào `studio_jobs`.
 - Trong Studio:
   - Mỗi câu là một đoạn lồng tiếng: sửa chữ, đổi giọng, đổi tốc độ, đổi âm lượng. Khi sửa chữ, Studio đọc lại câu đó bằng VieNeu server.
-  - Người nói: Lý Thông = Đức Trí, mẹ = Mai Anh, rate −5%.
-  - Âm lượng của từng clip trên main track là âm lượng tiếng nền của cảnh đó. Track "giọng gốc" là tiếng nền tổng.
+  - Người nói theo mùa (bảng `NAMES` trong pvt.mjs): Lý Thông = Đức Trí, mẹ = Mai Anh; Thủy Tinh = Thanh Bình, vua Hùng = Minh Đức, Mị Nương = Ngọc Linh.
+  - Track "Hiệu ứng": mỗi tiếng một khối (màu theo loại nhạc / tiếng nền / hiệu ứng). Bấm khối để chỉnh âm lượng, tốc độ (giữ cao độ), bắt đầu, độ dài, lặp, mờ vào/ra, né lời đọc; kéo để dời, kéo mép để cắt; tách bằng ⌘B. Có nút áp một mức cho mọi tiếng cùng tên, và thanh tổng ở tab Âm thanh. Xem trước nghe ngay; khi xuất, `editor.mix_sfx` trộn lại theo đúng công thức né lời của Remotion.
   - Nút "Render lại cảnh này" trong bảng Clip chạy `pvt.mjs --scene <id>` theo code hiện tại, thay clip đó rồi ghép lại.
-- Giọng và tiếng nền được nâng cùng một mức để giọng đạt khoảng −15,5 LUFS, vì Studio không chuẩn hoá loudness. Bản xuất ra khoảng −14,8 LUFS.
+- Giọng và mọi tiếng được nâng cùng một mức để giọng đạt khoảng −15,5 LUFS, vì Studio không chuẩn hoá loudness. Bản xuất ra khoảng −14,8 LUFS.
 - Mã cầu nối nằm ở `studio/remotion_bridge.py` của pyvideotrans.

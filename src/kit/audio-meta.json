@@ -1,0 +1,257 @@
+{
+ "music/bed-soft.wav": {
+  "loopMd5": "e27f86bf5224b2f5e57725a72fb5d49d",
+  "md5": "e27f86bf5224b2f5e57725a72fb5d49d",
+  "dur": 28.01,
+  "lufs": -16.4
+ },
+ "music/danbau-long.wav": {
+  "md5": "e23d1a205c2ce10344744f9cfffc150b",
+  "dur": 12.5,
+  "lufs": -16.9
+ },
+ "music/danbau-low.wav": {
+  "md5": "5af4b1fbba94a56bd95ac19d2816cbe1",
+  "dur": 12.5,
+  "lufs": -17.6
+ },
+ "music/drone-dark.wav": {
+  "loopMd5": "68e949de5caa35a25b96b1ca349de8cb",
+  "md5": "68e949de5caa35a25b96b1ca349de8cb",
+  "dur": 28.01,
+  "lufs": -17.8
+ },
+ "music/sao-sad.wav": {
+  "loopMd5": "6df40abe5683c6b2c04acf12b6987c44",
+  "md5": "6df40abe5683c6b2c04acf12b6987c44",
+  "dur": 21.51,
+  "lufs": -15.4
+ },
+ "music/sao-warm.wav": {
+  "loopMd5": "2e8541f968cc1fd55ca5f59b395fe671",
+  "md5": "2e8541f968cc1fd55ca5f59b395fe671",
+  "dur": 21.51,
+  "lufs": -17
+ },
+ "music/theme.wav": {
+  "md5": "6f73ecafca378504909ba079f7407ae3",
+  "dur": 42.8,
+  "lufs": -19.2
+ },
+ "sfx/arrow.wav": {
+  "md5": "a079e45c47727a8339b3c796d4929a5f",
+  "dur": 0.9,
+  "lufs": -16.1
+ },
+ "sfx/bell.wav": {
+  "md5": "523cc46e8418c929471bc7be81839974",
+  "dur": 6.126,
+  "lufs": -44.2
+ },
+ "sfx/birds.wav": {
+  "loopMd5": "ba979eaa535873e1575fe699590613c2",
+  "md5": "ba979eaa535873e1575fe699590613c2",
+  "dur": 17.26,
+  "lufs": -15.9
+ },
+ "sfx/bubbles.wav": {
+  "loopMd5": "eb1ffe772cf6b1cbaedf294c0a695232",
+  "md5": "eb1ffe772cf6b1cbaedf294c0a695232",
+  "dur": 10.01,
+  "lufs": -20.5
+ },
+ "sfx/chains.wav": {
+  "md5": "8e2bcb1ba6361f503f5ea9935f31e56d",
+  "dur": 4.5,
+  "lufs": -16.8
+ },
+ "sfx/clash.wav": {
+  "md5": "cb98f1224f1cb1e03cfaa5f4799cd4e4",
+  "dur": 2.8,
+  "lufs": -18.4
+ },
+ "sfx/coin-drop.wav": {
+  "md5": "1f61f84b37e100c2b0046a2bf75e92b8",
+  "dur": 1.5,
+  "lufs": -13.3
+ },
+ "sfx/coins.wav": {
+  "md5": "4a53fdb34c5ad34ab6082df278e94bf1",
+  "dur": 2.5,
+  "lufs": -23.9
+ },
+ "sfx/cough.wav": {
+  "md5": "fdd255b80616c7e6bf9c1960a517d6ec",
+  "dur": 2.5,
+  "lufs": -12.4
+ },
+ "sfx/crackle.wav": {
+  "md5": "41ee73cebacdf0e28280b6f906b0737b",
+  "dur": 4,
+  "lufs": -32.5
+ },
+ "sfx/creak.wav": {
+  "md5": "6f4d1026bbd4bbc300456c1ff01169c1",
+  "dur": 2.5,
+  "lufs": -23.8
+ },
+ "sfx/cry.wav": {
+  "md5": "aa03102b7ea5775e392c1473c67c717f",
+  "dur": 5,
+  "lufs": -11.8
+ },
+ "sfx/drip.wav": {
+  "md5": "e04a68ffe33c4c45afba5ef22d4238f1",
+  "dur": 5,
+  "lufs": -19
+ },
+ "sfx/drum-roll.wav": {
+  "md5": "86e3b860eab95adfb88a1c975bf561a6",
+  "dur": 3.928,
+  "lufs": -22.5
+ },
+ "sfx/drum.wav": {
+  "md5": "4c8b0bd8c3b0bf99241a84c68a7e6956",
+  "dur": 3,
+  "lufs": -24.8
+ },
+ "sfx/elephant.wav": {
+  "md5": "f07956ae5d077880ec96bf6720cffa49",
+  "dur": 1.293,
+  "lufs": -20.8
+ },
+ "sfx/fanfare.wav": {
+  "md5": "8fb19285fe8f105f3caa276eca3bcc60",
+  "dur": 4,
+  "lufs": -27.3
+ },
+ "sfx/footsteps.wav": {
+  "md5": "974a2f9017df2c34910128736257129a",
+  "dur": 2,
+  "lufs": -25.2
+ },
+ "sfx/heartbeat.wav": {
+  "md5": "36fcd7646a39741162e8f6274bfb2e3b",
+  "dur": 8,
+  "lufs": -23.9
+ },
+ "sfx/hooves.wav": {
+  "md5": "2f2c177bf044e71a8bfa80c201543f3b",
+  "dur": 2,
+  "lufs": -23.9
+ },
+ "sfx/insects.wav": {
+  "md5": "6e3cd73560bcde9ccd3436d7100f1ba5",
+  "dur": 11,
+  "lufs": -15.3
+ },
+ "sfx/knock.wav": {
+  "md5": "c1d3c63eaa26585ecdf281694432aaab",
+  "dur": 2,
+  "lufs": -24
+ },
+ "sfx/lute-off.wav": {
+  "md5": "34b2b2a95c231ee27adc39dd4de15b3c",
+  "dur": 5.65,
+  "lufs": -17.6
+ },
+ "sfx/lute.wav": {
+  "md5": "3b25e13477576edd4c4ce3431aa3d682",
+  "dur": 8.35,
+  "lufs": -20.2
+ },
+ "sfx/market.wav": {
+  "md5": "8eb968efb9dc4414f74867f34dee32dd",
+  "dur": 15.2,
+  "lufs": -17.9
+ },
+ "sfx/page.wav": {
+  "md5": "81c96945eeac456da5eb7f56a49c5df9",
+  "dur": 1.5,
+  "lufs": -32.3
+ },
+ "sfx/rain.wav": {
+  "loopMd5": "92951b7f0f37d388ee6ce0acaa956840",
+  "md5": "92951b7f0f37d388ee6ce0acaa956840",
+  "dur": 16.76,
+  "lufs": -14.7
+ },
+ "sfx/roar.wav": {
+  "md5": "64b98c1c6c760c4156b54b488b2126d9",
+  "dur": 3.5,
+  "lufs": -36.5
+ },
+ "sfx/rocks.wav": {
+  "md5": "cf377717715d718a87c4ef6a54e5af74",
+  "dur": 4.2,
+  "lufs": -20.5
+ },
+ "sfx/rooster.wav": {
+  "md5": "1b84e57a49fcbda7d63cb8685bcb3d4f",
+  "dur": 4,
+  "lufs": -11.9
+ },
+ "sfx/rope.wav": {
+  "md5": "dcce8bfcce822c3379dac60e8bdf2cfb",
+  "dur": 2,
+  "lufs": -22.8
+ },
+ "sfx/shatter.wav": {
+  "md5": "f0abd8e24b92275a185d1b37405ab2fc",
+  "dur": 2.4,
+  "lufs": -21.4
+ },
+ "sfx/slam.wav": {
+  "md5": "c3b2849beff0de9af74333d07861a653",
+  "dur": 1.8,
+  "lufs": -21.5
+ },
+ "sfx/splash.wav": {
+  "md5": "6823b24ae074296cea1f67cfffdba943",
+  "dur": 1.5,
+  "lufs": -33.6
+ },
+ "sfx/tear.wav": {
+  "md5": "b88d89c3f691d878b497b67182ffa176",
+  "dur": 0.9,
+  "lufs": -15.7
+ },
+ "sfx/thud.wav": {
+  "md5": "3ba91bc53034504cc4a4cc66e83a75b8",
+  "dur": 0.362,
+  "lufs": -23.1
+ },
+ "sfx/thunder.wav": {
+  "md5": "a428401d651d51539c05191ef8022f4a",
+  "dur": 7,
+  "lufs": -28.7
+ },
+ "sfx/water.wav": {
+  "loopMd5": "6d95fb47c574e4bb035e27bfc10f492d",
+  "md5": "6d95fb47c574e4bb035e27bfc10f492d",
+  "dur": 17.26,
+  "lufs": -25.8
+ },
+ "sfx/waves.wav": {
+  "loopMd5": "cf82824dc6aa9126108868511b91a6d0",
+  "md5": "cf82824dc6aa9126108868511b91a6d0",
+  "dur": 17.26,
+  "lufs": -25.4
+ },
+ "sfx/wedding.wav": {
+  "md5": "cd7649fc40f00c60a833fcc03d8a17e3",
+  "dur": 6.5,
+  "lufs": -17.1
+ },
+ "sfx/wind.wav": {
+  "loopMd5": "717dc428cde375ca6072ded8123e7cde",
+  "md5": "717dc428cde375ca6072ded8123e7cde",
+  "dur": 17.51,
+  "lufs": -14.1
+ },
+ "sfx/wings.wav": {
+  "md5": "eee44b93f959b3044c3c16a1f75f68e1",
+  "dur": 3.2,
+  "lufs": -20.7
+ }
+}

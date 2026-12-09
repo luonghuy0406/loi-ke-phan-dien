@@ -124,5 +124,47 @@
     "license": "Public domain",
     "artist": "stephan",
     "seconds": 20
+  },
+  "rain": {
+    "file": "File:Rain (1).ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rain_(1).ogg",
+    "license": "Public domain",
+    "artist": "ezwa",
+    "seconds": 20
+  },
+  "waves": {
+    "file": "File:Water over rocks as tide recedes.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_over_rocks_as_tide_recedes.ogg",
+    "license": "Public domain",
+    "artist": "earthcalling",
+    "seconds": 20
+  },
+  "bubbles": {
+    "file": "File:Water bubbles chortling.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg",
+    "license": "Public domain",
+    "artist": "stephan",
+    "seconds": 12
+  },
+  "elephant": {
+    "file": "File:Elephant voice - trumpeting.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg",
+    "license": "CC0",
+    "artist": "தகவலுழவன்",
+    "seconds": 1.44
+  },
+  "birds": {
+    "file": "File:Birds singing in garden.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg",
+    "license": "Public domain",
+    "artist": "ezwa",
+    "seconds": 20
+  },
+  "splash": {
+    "file": "File:Bathtub water splashes.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg",
+    "license": "Public domain",
+    "artist": "gradha",
+    "seconds": 1.5
   }
 }

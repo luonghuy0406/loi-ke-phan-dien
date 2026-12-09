@@ -136,8 +136,10 @@ function wordTimes(raw, start, end) {
 const loud = new Map();
 const loudness = (f) => {
   if (!loud.has(f)) {
-    const err = spawnSync('ffmpeg', ['-hide_banner', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-']).stderr.toString();
-    loud.set(f, Number(JSON.parse(err.slice(err.lastIndexOf('{'), err.lastIndexOf('}') + 1)).input_i));
+    // câu rất ngắn (< 0,4 s) làm loudnorm trả NaN: đệm lặng cho đủ dài (lặng bị gating bỏ qua, không đổi kết quả)
+    const err = spawnSync('ffmpeg', ['-hide_banner', '-i', f, '-af', 'apad=whole_dur=1.5,loudnorm=print_format=json', '-f', 'null', '-']).stderr.toString();
+    const v = Number(JSON.parse(err.slice(err.lastIndexOf('{'), err.lastIndexOf('}') + 1)).input_i);
+    loud.set(f, Number.isFinite(v) ? v : BEAT_LUFS);
   }
   return loud.get(f);
 };
@@ -176,12 +178,12 @@ function layout(cut) {
 const audDir = join(ROOT, 'public/audio', ep);
 mkdirSync(audDir, { recursive: true });
 function mix(placed, duration, out) {
-  // ghép tuần tự: lặng → câu → lặng … (các câu không chồng nhau)
+  // ghép tuần tự: lặng → câu → lặng … (các câu không chồng nhau); mỗi câu mờ vào 8 ms / ra 12 ms cho khỏi tiếng "tách" ở đầu câu
   const inputs = []; const filt = []; const pre = []; let t = 0; let n = 0;
   const silence = (d) => { inputs.push('-f', 'lavfi', '-t', String(Math.max(0.001, d)), '-i', 'anullsrc=r=24000:cl=mono'); filt.push(`[${n}:a]`); n++; };
   for (const p of placed) {
     silence(p.at - t);
-    inputs.push('-i', p.wav); filt.push(`[v${n}]`); pre.push(`[${n}:a]volume=${p.gain.toFixed(2)}dB[v${n}]`); n++;
+    inputs.push('-i', p.wav); filt.push(`[v${n}]`); pre.push(`[${n}:a]volume=${p.gain.toFixed(2)}dB,afade=t=in:d=0.008,areverse,afade=t=in:d=0.012,areverse[v${n}]`); n++;
     t = p.at + probe(p.wav);
   }
   silence(duration - t);
