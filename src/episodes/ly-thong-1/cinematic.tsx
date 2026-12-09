@@ -73,9 +73,9 @@ const Clearing: React.FC<{ y: number }> = ({ y }) => {
 // 0. Mở đầu: cận đèn dầu bùng sáng (tên series) → toàn cảnh căn nhà, Lý Thông già bên đèn → cận mặt "Hôm nay, đến lượt tôi"
 // =====================================================================================================
 /** Cảnh mở đầu dùng chung mọi tập (đèn dầu bật sáng, Lý Thông già kể): `episode` = chữ dưới tiêu đề series. */
-export const makeMoDau = (episode: string): React.FC<SceneProps> => (p) => <MoDauBase {...p} episode={episode} />;
+export const makeMoDau = (episode: string, season?: [string, string]): React.FC<SceneProps> => (p) => <MoDauBase {...p} episode={episode} season={season} />;
 export const MoDauC: React.FC<SceneProps> = (p) => <MoDauBase {...p} episode="Tập 1 – Gốc đa" />;
-const MoDauBase: React.FC<SceneProps & { episode: string }> = ({ sc, q, episode }) => {
+const MoDauBase: React.FC<SceneProps & { episode: string; season?: [string, string] }> = ({ sc, q, episode, season }) => {
   const f = useCurrentFrame();
   const size = useSize(); const V = size.vertical;
   const talk = useTalk(sc, q);
@@ -137,7 +137,7 @@ const MoDauBase: React.FC<SceneProps & { episode: string }> = ({ sc, q, episode 
         </Stage>
       </Shot>
       {/* tiêu đề series + tên tập: hiện ngay từ đầu, giữ qua câu đọc đầu tiên */}
-      <CinemaSeriesTitle at={6} out={Math.min(s2 - 24, Math.max(150, q.vo + 75, q.beat(1) - 18))} y={V ? 300 : 36} episode={episode} />
+      <CinemaSeriesTitle at={6} out={Math.min(s2 - 24, Math.max(150, q.vo + 75, q.beat(1) - 18))} y={V ? 260 : 28} episode={episode} season={season} />
     </AbsoluteFill>
   );
 };

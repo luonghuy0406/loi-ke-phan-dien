@@ -319,10 +319,13 @@ export const Flame: React.FC<{ x: number; y: number; s?: number; k?: number }> =
   const frame = useCurrentFrame();
   const f = 1 + 0.06 * Math.sin(frame / 2.3) + 0.04 * Math.sin(frame / 1.3);
   const lean = Math.sin(frame / 5.1) * 3;
+  const gid = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   if (k <= 0.01) return null;
   return (
     <g transform={`translate(${x},${y}) scale(${s * k * f},${s * k * (0.92 + 0.14 * Math.sin(frame / 1.9))})`}>
-      <ellipse cx={0} cy={-22} rx={30} ry={46} fill="#FF8A2E" opacity={0.3} />
+      {/* quầng tỏa mềm (gradient, không mép cứng) */}
+      <defs><radialGradient id={`fl${gid}`}><stop offset="0" stopColor="#FF9A3E" stopOpacity={0.45} /><stop offset="0.5" stopColor="#FF8A2E" stopOpacity={0.16} /><stop offset="1" stopColor="#FF8A2E" stopOpacity={0} /></radialGradient></defs>
+      <ellipse cx={0} cy={-24} rx={48} ry={62} fill={`url(#fl${gid})`} />
       <path d={`M ${lean},-58 Q 17,-30 12,-8 Q 0,6 -12,-8 Q -17,-30 ${lean},-58 Z`} fill="#FFB347" stroke="#D2601F" strokeWidth={1.6} />
       <path d={`M ${lean * 0.6},-40 Q 8,-20 5.5,-7 Q 0,0 -5.5,-7 Q -8,-20 ${lean * 0.6},-40 Z`} fill="#FFF3CF" />
       <ellipse cx={0} cy={-4} rx={4} ry={5} fill="#5C7FA8" opacity={0.6} />

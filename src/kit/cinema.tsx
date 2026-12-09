@@ -615,7 +615,9 @@ export const CinemaSeriesTitle: React.FC<{
   out?: number;
   y?: number;
   episode?: string;
-}> = ({ at, out, y = 240, episode }) => {
+  /** mùa + tên truyện, vd. ['Mùa 2', 'Sơn Tinh – Thủy Tinh']: nhãn mùa nhỏ, tên truyện viết to */
+  season?: [string, string];
+}> = ({ at, out, y = 240, episode, season = ['Mùa 1', 'Lý Thông'] }) => {
   const frame = useCurrentFrame();
   const { W, vertical } = useSize();
   const p = progress(frame, at, 28, 'power2.out') * (out === undefined ? 1 : 1 - progress(frame, out, 22, 'power2.in'));
@@ -655,25 +657,19 @@ export const CinemaSeriesTitle: React.FC<{
           opacity: 0.85,
         }}
       />
-      <div
-        style={{
-          fontFamily: FONT.body,
-          fontWeight: 700,
-          fontSize: vertical ? 36 : 36,
-          color: '#F2CF78',
-          textShadow: '0 3px 16px rgba(0,0,0,0.9)',
-          letterSpacing: 2,
-        }}
-      >
-        Mùa 1: Lý Thông
+      <div style={{ fontFamily: FONT.body, fontWeight: 700, fontSize: vertical ? 34 : 30, letterSpacing: 8, color: '#E9D9B4', textTransform: 'uppercase', textShadow: '0 3px 16px rgba(0,0,0,0.9)', marginTop: vertical ? 22 : 14, marginBottom: vertical ? 6 : 4 }}>
+        {season[0]}
+      </div>
+      <div style={{ fontFamily: FONT.title, fontWeight: 700, fontSize: vertical ? 84 : 70, lineHeight: 1.08, color: '#F2CF78', textShadow: '0 6px 26px rgba(0,0,0,0.9), 0 3px 0 #1A130E', letterSpacing: 1 }}>
+        {season[1]}
       </div>
       {/* tên tập: số tập nhỏ phía trên, tên tập lớn — đọc được ngay trong 2 giây đầu */}
       {episode && (() => {
         const [num, name] = episode.split(/\s+[–-]\s+/);
         const q = progress(frame, at + 14, 26, 'power2.out');
         return (
-          <div style={{ marginTop: vertical ? 34 : 14, opacity: q, transform: `translateY(${(1 - q) * 10}px)` }}>
-            <div style={{ fontFamily: FONT.body, fontWeight: 700, fontSize: vertical ? 34 : 28, letterSpacing: 8, color: '#E9D9B4', textTransform: 'uppercase', textShadow: '0 3px 16px rgba(0,0,0,0.9)' }}>{num}</div>
+          <div style={{ marginTop: vertical ? 40 : 18, opacity: q, transform: `translateY(${(1 - q) * 10}px)` }}>
+            <div style={{ fontFamily: FONT.body, fontWeight: 700, fontSize: vertical ? 34 : 30, letterSpacing: 8, color: '#E9D9B4', textTransform: 'uppercase', textShadow: '0 3px 16px rgba(0,0,0,0.9)', marginBottom: vertical ? 6 : 4 }}>{num}</div>
             {name && <div style={{ fontFamily: FONT.title, fontWeight: 700, fontSize: vertical ? 92 : 80, color: '#F2CF78', marginTop: vertical ? 4 : 0, lineHeight: 1.1, textShadow: '0 6px 26px rgba(0,0,0,0.9), 0 3px 0 #1A130E' }}>{name}</div>}
           </div>
         );

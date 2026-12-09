@@ -121,8 +121,8 @@ export const StoryBook: React.FC<{ x?: number; y?: number; size?: number; flips?
  * Cảnh kết của mọi tập (HTML, tự dàn theo khung 16:9 hoặc 9:16 — dùng với `native: true` trong SceneDef):
  * câu hỏi cố định của series hiện từng chữ, rồi thẻ tập sau.
  */
-export const Outro: React.FC<{ at: number; nextAt: number; next?: string; vertical?: boolean; text?: string }> = ({
-  at, nextAt, next, vertical = false, text = 'Còn bạn, nếu không có Bụt, bạn sẽ làm gì?',
+export const Outro: React.FC<{ at: number; nextAt: number; next?: string; vertical?: boolean; text?: string; /** chữ được tô vàng */ mark?: RegExp }> = ({
+  at, nextAt, next, vertical = false, text = 'Còn bạn, nếu không có Bụt, bạn sẽ làm gì?', mark = /Bụt/,
 }) => {
   const frame = useCurrentFrame();
   const words = text.split(' ');
@@ -132,7 +132,7 @@ export const Outro: React.FC<{ at: number; nextAt: number; next?: string; vertic
     <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: vertical ? '0 90px' : '0 200px', textAlign: 'center' }}>
       <div style={{ fontFamily: FONT.title, fontWeight: 700, fontSize: vertical ? 92 : 70, lineHeight: 1.25, color: C.diep, marginTop: vertical ? -200 : -60 }}>
         {words.map((w, i) => (
-          <span key={i} style={{ opacity: progress(frame, at + i * 4, 12, 'power2.out'), color: /Bụt/.test(w) ? C.hoe : C.diep }}>{w}{i < words.length - 1 ? ' ' : ''}</span>
+          <span key={i} style={{ opacity: progress(frame, at + i * 4, 12, 'power2.out'), color: mark.test(w) ? C.hoe : C.diep }}>{w}{i < words.length - 1 ? ' ' : ''}</span>
         ))}
       </div>
       {next && p > 0 && (
